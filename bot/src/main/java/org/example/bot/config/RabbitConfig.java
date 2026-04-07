@@ -66,4 +66,13 @@ public class RabbitConfig {
 
     @Bean
     public Queue answerPhotoQueue() { return new Queue(ANSWER_PHOTO_QUEUE); }
+
+    @Bean
+    public Queue scheduledQueue() { return new Queue(SCHEDULED_QUEUE); }
+
+    @Bean
+    public Queue mediaGroupQueue() { return new Queue(MEDIA_GROUP_FOR_MENU); }
+
+    @Bean
+    public Queue deleteMediaGroupQueue() { return new Queue(DELETE_MEDIA_GROUP); }
 }

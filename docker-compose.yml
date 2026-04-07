@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: superdima3000
+      POSTGRES_PASSWORD: Sh_lM2110
+    volumes:
+      - postgres_data:/var/lib/docker/volumes/postgres_data/_data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: superdima3000
+      RABBITMQ_DEFAULT_PASS: Sh_lM2110
+    volumes:
+      - rabbitmq_data:/var/lib/docker/volumes/rabbitmq_data/_data
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    external: true
+  rabbitmq_data:
+    external: true

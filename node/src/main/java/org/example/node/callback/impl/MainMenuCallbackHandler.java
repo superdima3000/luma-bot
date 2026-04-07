@@ -30,6 +30,7 @@ public class MainMenuCallbackHandler extends AbstractCallbackHandler {
         String destination = parts[1];
         switch (destination){
             case "main_menu" -> {
+                senderService.sendDeleteMediaGroup(chatId);
                 if (parts.length == 3){
                     var itemId = Long.parseLong(parts[2]);
                     menuService.tryDeletingMediaGroup(chatId, itemId);
@@ -47,6 +48,14 @@ public class MainMenuCallbackHandler extends AbstractCallbackHandler {
             case "stock" -> {
                 menuService.showItemsList(chatId, messageId);
             }
+            case "actions" -> {
+                menuService.showActionsList(chatId, messageId);
+            }
+            case "cart" -> {
+                menuService.showCart(chatId, messageId, userId);
+            }
+
+
         }
         senderService.deleteMessage(callbackQuery.getMessage());
 

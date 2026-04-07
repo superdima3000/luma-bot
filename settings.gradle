@@ -12,3 +12,5 @@ include 'common-rabbitmq'
 include 'node'
 include 'common-jpa'
 include 'http'
+
+include 'image-editor'

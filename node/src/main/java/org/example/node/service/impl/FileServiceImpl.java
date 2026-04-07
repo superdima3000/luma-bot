@@ -62,7 +62,7 @@ public class FileServiceImpl implements FileService {
         for (int i = 0; i < photos.size(); i++) {
             PhotoSize photo = photos.get(i);
             String fileName = "images/img_group_" + mediaGroupId + "_photo_" + (i + 1) + ".jpg";
-            downloadPhoto(photo, fileName, mediaGroupId, false, null, null);
+            downloadPhoto(photo, fileName, mediaGroupId, false, false, null, null);
             groupFileNames.add(fileName);
         }
 
@@ -75,14 +75,14 @@ public class FileServiceImpl implements FileService {
     }
 
     @Override
-    public void downloadSinglePhoto(PhotoSize photo, boolean edit, Long chatId, Long userId) {
+    public void downloadSinglePhoto(PhotoSize photo, boolean edit, boolean action, Long chatId, Long userId) {
         System.out.println("Скачивание одиночного фото");
         String fileName = "images/img_" + photo.getFileId() + ".jpg";
         log.debug("Edit: {}", edit);
-        downloadPhoto(photo, fileName, null, edit, chatId, userId);
+        downloadPhoto(photo, fileName, null, edit, action, chatId, userId);
     }
 
-    private void downloadPhoto(PhotoSize photo, String fileName, String mediaGroupId, boolean edit, Long chatId, Long userId) {
+    private void downloadPhoto(PhotoSize photo, String fileName, String mediaGroupId, boolean edit, boolean action, Long chatId, Long userId) {
         GetFile getFile = new GetFile();
         getFile.setFileId(photo.getFileId());
 
@@ -93,6 +93,7 @@ public class FileServiceImpl implements FileService {
                                 .getFile(getFile)
                                         .mediaGroupId(mediaGroupId)
                 .edit(edit)
+                .isAction(action)
                 .chatId(chatId)
                 .userId(userId)
                                         .build();

@@ -7,5 +7,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface AppUserRepository extends JpaRepository<AppUser, Long> {
     AppUser findByUserId(Long userId);
+    Boolean existsByUserId(Long userId);
     Boolean existsBySessionId(Long sessionId);
 }

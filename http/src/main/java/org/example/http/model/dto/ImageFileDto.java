@@ -17,4 +17,5 @@ public class ImageFileDto {
     Long chatId;
     Long userId;
     boolean edit;
+    boolean isAction;
 }

@@ -18,7 +18,7 @@ subprojects {
     targetCompatibility = JavaVersion.VERSION_23
 
     // Spring Boot только для приложений
-    if (name != 'common-rabbitmq' && name != 'common-jpa' && name != 'http') {
+    if (name != 'common-rabbitmq' && name != 'common-jpa' && name != 'http' && name != 'image-editor' ){
         apply plugin: 'org.springframework.boot'
         apply plugin: 'io.spring.dependency-management'
 

@@ -230,6 +230,16 @@ public class AdminMenuHandler extends AbstractCallbackHandler {
                 menuService.tryDeletingMediaGroup(chatId, itemId);
                 adminService.finalizeEditItem(chatId, messageId, userId, itemId);
             }
+
+            case "actions" -> {
+                senderService.deleteMessage(chatId, messageId);
+                menuService.showActionsMenu(chatId, messageId);
+            }
+
+            case "stats" -> {
+                senderService.deleteMessage(chatId, messageId);
+                menuService.showStatsMenu(chatId, messageId);
+            }
         }
     }
 }

@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.http.model.ImageModel;
 import org.example.http.model.dto.MediaGroupDto;
+import org.example.imageeditor.dto.MediaGroupMessage;
 import org.example.node.keyboard.StaticKeyboard;
 import org.example.node.service.ProducerService;
 import org.example.node.service.SenderService;
@@ -16,6 +17,7 @@ import org.telegram.telegrambots.meta.api.objects.Message;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 
 import java.awt.*;
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,6 +34,14 @@ public class SenderServiceImpl implements SenderService {
         sendMessage.setChatId(chatId);
         sendMessage.setText(output);
         producerService.produceAnswer(sendMessage);
+    }
+
+    @Override
+    public void sendScheduledAnswer(Long chatId, String answer) {
+        var sendMessage = new SendMessage();
+        sendMessage.setChatId(chatId);
+        sendMessage.setText(answer);
+        producerService.produceScheduled(sendMessage);
     }
 
     @Override
@@ -69,7 +79,7 @@ public class SenderServiceImpl implements SenderService {
         sendPhoto.setCaption(text);
         sendPhoto.setReplyMarkup(keyboard);
         sendPhoto.setParseMode("HTML");
-        log.debug("sending photo answer to chat {}", chatId);
+        log.debug("sending photo answer WITH PHOTO {}", photo);
         producerService.producePhoto(sendPhoto);
     }
 
@@ -89,5 +99,15 @@ public class SenderServiceImpl implements SenderService {
                 .build();
 
         producerService.produceMediaGroup(mediaGroupDto);
+    }
+
+    @Override
+    public void sendMediaGroupForMenu(Long chatId, MediaGroupMessage images) {
+        producerService.produceMediaGroupForMenu(images);
+    }
+
+    @Override
+    public void sendDeleteMediaGroup(Long chatId) {
+        producerService.produceDeleteMediaGroup(chatId);
     }
 }

@@ -115,6 +115,14 @@ public class MainServiceImpl implements MainService {
             adminService.addItemQuantityEdit(chatId, messageId, text, user.getId());
         } else if (WAITING_FOR_ITEM_SIZES_EDIT.equals(state)) {
             adminService.editItemSizesAdd(chatId, messageId, user.getId(), text);
+        } else if (WAITING_FOR_ACTION_NAME.equals(state)) {
+            adminService.addActionName(chatId, messageId, user.getId(), text);
+        } else if (WAITING_FOR_ACTION_DESCRIPTION.equals(state)) {
+            adminService.addActionDescription(chatId, messageId, user.getId(), text);
+        } else if (WAITING_FOR_ACTION_NAME_EDIT.equals(state)) {
+            adminService.editActionName(chatId, messageId, user.getId(), text);
+        } else if (WAITING_FOR_ACTION_TEXT_EDIT.equals(state)) {
+            adminService.editActionText(chatId, messageId, user.getId(), text);
         }
         else {
             log.error("Unknown state: {}", state);
@@ -162,6 +170,8 @@ public class MainServiceImpl implements MainService {
         log.debug("received dto: {}", dto);
         if (dto.isEdit()){
             adminService.editItemImagesAddProceed(dto.getChatId(), dto.getUserId(), dto);
+        } else if (dto.isAction()) {
+            adminService.editActionImageProceed(dto.getChatId(), dto.getUserId(), dto);
         }
     }
 
@@ -247,6 +257,10 @@ public class MainServiceImpl implements MainService {
             adminService.addItemImages(chatId, messageId, userId, photo, mediaGroupId);
         } else if (WAITING_FOR_ITEM_IMAGES_EDIT.equals(state)) {
             adminService.editItemImagesAdd(chatId, messageId, userId, photo);
+        } else if (WAITING_FOR_ACTION_IMAGE.equals(state)) {
+            adminService.addActionImage(chatId, messageId, userId, photo);
+        } else if (WAITING_FOR_ACTION_IMAGE_EDIT.equals(state)) {
+            adminService.editActionImage(chatId, messageId, userId, photo);
         }
 
     }

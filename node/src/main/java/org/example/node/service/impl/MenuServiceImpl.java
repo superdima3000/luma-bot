@@ -5,8 +5,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.commonjpa.entity.ImageDraft;
 import org.example.commonjpa.entity.MediaGroupModel;
-import org.example.commonjpa.entity.dto.ImageDraftCreateDto;
+import org.example.commonjpa.entity.dto.ActionDraftCreateDto;
 import org.example.commonjpa.entity.dto.ItemDraftCreateDto;
+import org.example.commonjpa.repository.AppUserRepository;
+import org.example.commonjpa.repository.CartRepository;
 import org.example.commonjpa.repository.MediaGroupRepository;
 import org.example.commonjpa.service.ItemDraftService;
 import org.example.http.model.*;
@@ -16,15 +18,17 @@ import org.example.node.keyboard.InlineKeyboardBuilder;
 import org.example.node.service.MenuService;
 import org.example.node.service.ProducerService;
 import org.example.node.service.SenderService;
+import org.example.node.util.CartRendererUtil;
+import org.example.node.util.ImageUtil;
+import org.example.node.util.TextParserUtil;
+import org.example.imageeditor.service.ImageService;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 import org.telegram.telegrambots.meta.api.methods.updatingmessages.EditMessageText;
-import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 
-import javax.security.auth.callback.Callback;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,6 +43,12 @@ public class MenuServiceImpl implements MenuService {
     private final ProducerService producerService;
     private final MediaGroupRepository mediaGroupRepository;
     private final ItemDraftService itemDraftService;
+    private final AppUserRepository appUserRepository;
+    private final CartRepository cartRepository;
+    private final CartRendererUtil cartRendererUtil;
+    private final TextParserUtil textParserUtil;
+    private final ImageService imageService;
+    private final ImageUtil imageUtil;
 
     @Override
     public void showBrandsList(Long chatId, Integer messageId){
@@ -87,7 +97,10 @@ public class MenuServiceImpl implements MenuService {
                     2,
                     null
             );
-            senderService.sendAnswerWithKeyboard(chatId, "Товары в наличии: ", keyboard);
+            var mainImages = imageService.getMainImages(items);
+            var buffer = imageService.editImages(mainImages);
+            imageUtil.bytesToMediaGroupMessages(chatId, mainImages, buffer, keyboard);
+
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }
@@ -256,6 +269,215 @@ public class MenuServiceImpl implements MenuService {
         senderService.sendMediaGroup(chatId, images, keyboard, draft.getId(), itemInfo);
     }
 
+    @Override
+    public void showActionsList(Long chatId, Integer messageId) {
+        var keyboard = createActionsList("action:", null);
+        senderService.sendAnswerWithKeyboard(chatId, "Выберите акцию: ", keyboard);
+    }
+
+    @Override
+    public void showActionsMenu(Long chatId, Integer messageId) {
+        var keyboard = new InlineKeyboardMarkup();
+        List<List<InlineKeyboardButton>> rows = new ArrayList<>();
+
+        var addButton = new InlineKeyboardButton();
+        addButton.setText("➕ Добавить акцию");
+        addButton.setCallbackData("action:add");
+        rows.add(List.of(addButton));
+
+        var editButton = new InlineKeyboardButton();
+        editButton.setText("➗ Изменить акцию");
+        editButton.setCallbackData("action:edit");
+        rows.add(List.of(editButton));
+
+        var removeButton = new InlineKeyboardButton();
+        removeButton.setText("➖ Удалить акцию");
+        removeButton.setCallbackData("action:remove");
+        rows.add(List.of(removeButton));
+
+        var backButton = new InlineKeyboardButton();
+        backButton.setText("◀\uFE0F Назад");
+        backButton.setCallbackData("admin_menu:admin_menu");
+        rows.add(List.of(backButton));
+
+        keyboard.setKeyboard(rows);
+
+        String text = "Редактор акций: ";
+        senderService.sendAnswerWithKeyboard(chatId, text, keyboard);
+    }
+
+    @Override
+    public void showActionsListForDeletion(Long chatId, Integer messageId) {
+        var keyboard = createActionsList("delete:", "admin_actions");
+        senderService.sendAnswerWithKeyboard(chatId, "Выберите акцию для удаления: ", keyboard);
+    }
+
+    @Override
+    public void createActionDeleteKeyboard(Long chatId, Long actionId, String text) {
+        var keyboard = new InlineKeyboardMarkup();
+        List<List<InlineKeyboardButton>> rows = new ArrayList<>();
+
+        var confirmButton = new InlineKeyboardButton();
+        confirmButton.setText("✅ Удалить");
+        confirmButton.setCallbackData("action:confirm:" + actionId);
+
+        var refuseButton = new InlineKeyboardButton();
+        refuseButton.setText("❌ Отмена");
+        refuseButton.setCallbackData("action:remove");
+
+        rows.add(List.of(confirmButton, refuseButton));
+        keyboard.setKeyboard(rows);
+
+        senderService.sendAnswerWithKeyboard(chatId, text, keyboard);
+    }
+
+    @Override
+    public void showActionsListForEditing(Long chatId, Integer messageId) {
+        var keyboard = createActionsList("edit_action:", "admin_actions");
+        senderService.sendAnswerWithKeyboard(chatId, "Выберите акцию для изменения: ", keyboard);
+    }
+
+    @Override
+    public void showActionEditMenu(Long chatId, ActionDraftCreateDto draft) {
+        var keyboardMarkup = createEditActionsKeyboard(draft.getId());
+        var text = draft.getName() + "\n" + draft.getText();
+        var image = draft.getImage();
+        if (image != null) {
+            senderService.sendAnswerWithPhoto(chatId, text, keyboardMarkup, image);
+        } else {
+            senderService.sendAnswerWithKeyboard(chatId, text, keyboardMarkup);
+        }
+    }
+
+    @Override
+    public void showAddActionImageMenu(Long chatId) {
+        var keyboard = new InlineKeyboardMarkup();
+        List<List<InlineKeyboardButton>> rows = new ArrayList<>();
+        var noImageButton = createButton("\uD83D\uDCF5 Без картинки", "action:no_image");
+        rows.add(List.of(noImageButton));
+        keyboard.setKeyboard(rows);
+
+        senderService.sendAnswerWithKeyboard(chatId, "Отправьте изображение: ", keyboard);
+    }
+
+    @Override
+    public void showCart(Long chatId, Integer messageId, Long userId) {
+        var persistedAppUser = appUserRepository.findByUserId(userId);
+        var cart = cartRepository.findByAppUser(persistedAppUser);
+        var message = textParserUtil.cartMessage(cart);
+        if (cart == null || cart.isEmpty()) {
+            var keyboard = createEmptyKeyboard();
+            senderService.sendAnswerWithKeyboard(chatId, "Корзина пуста", keyboard);
+        } else {
+            var text = cartRendererUtil.renderCart(cart);
+            var keyboard = createCartKeyboard(message);
+            senderService.sendAnswerWithKeyboard(chatId, text, keyboard);
+        }
+
+    }
+
+    @Override
+    public void showAddToCartMenu(Long chatId, Integer messageId, Long userId, String productName, String sizes, Long productId) {
+        List<String> sizesList = Arrays.asList(sizes.split(", "));
+
+        var keyboard = inlineKeyboardBuilder.buildListKeyboard(
+                sizesList,
+                s -> s,
+                s -> "cart:add_item:" + productName + ":" + s + ":" + productId,
+                5,
+                "refuse_cart",
+                false
+        );
+
+        var text = "Выберите размер: ";
+        senderService.sendAnswerWithKeyboard(chatId, text, keyboard);
+    }
+
+    @Override
+    public void showCartList(Long chatId, Integer messageId, Long userId) {
+        var cartItems = cartRepository.findByAppUser(appUserRepository.findByUserId(userId));
+        var keyboard = inlineKeyboardBuilder.buildListKeyboard(
+                cartItems,
+                c -> c.getProductName() + " - " + c.getSize(),
+                c -> "cart:remove_item:" + c.getId(),
+                1,
+                "to_cart",
+                false
+        );
+        var text = "Выберите позицию для удаления: ";
+        senderService.sendAnswerWithKeyboard(chatId, text, keyboard);
+    }
+
+    @Override
+    public void showStatsMenu(Long chatId, Integer messageId) {
+        var text = "Выберите статистику для просмотра: ";
+
+        
+    }
+
+    private InlineKeyboardMarkup createCartKeyboard(String message) {
+        var keyboard = new InlineKeyboardMarkup();
+        List<List<InlineKeyboardButton>> rows = new ArrayList<>();
+
+        var sendButton = new InlineKeyboardButton();
+        sendButton.setText("\uD83D\uDCE9 Отправить корзину");
+        sendButton.setUrl("http://t.me/luma_sup?text=" + message);
+        rows.add(List.of(sendButton));
+
+        var removeButton = createButton("❌ Удалить позицию", "cart:remove");
+        rows.add(List.of(removeButton));
+
+        var clearButton = createButton("\uD83D\uDDD1\uFE0F Очистить корзину", "cart:clear");
+        rows.add(List.of(clearButton));
+
+        var mainMenuButton = createButton("\uD83C\uDFE0 Главное меню", "main_menu:main_menu");
+        rows.add(List.of(mainMenuButton));
+
+        keyboard.setKeyboard(rows);
+        return keyboard;
+    }
+
+    private InlineKeyboardMarkup createEditActionsKeyboard(Long actionId) {
+        var keyboard = new InlineKeyboardMarkup();
+        List<List<InlineKeyboardButton>> rows = new ArrayList<>();
+
+        var changeNameButton = createButton("\uD83C\uDD70\uFE0F Название",
+                "action:edit_name:" + actionId);
+        rows.add(List.of(changeNameButton));
+
+        var changeTextButton = createButton("\uD83D\uDCD4 Описание",
+                "action:edit_text:" + actionId);
+        rows.add(List.of(changeTextButton));
+
+        var changeImageButton = createButton("\uD83C\uDF05 Изображение",
+                "action:edit_image:" + actionId);
+        rows.add(List.of(changeImageButton));
+
+        var saveButton = createButton("✅ Сохранить",
+                "action:edit_save:" + actionId);
+        rows.add(List.of(saveButton));
+
+        keyboard.setKeyboard(rows);
+        return keyboard;
+    }
+
+    private InlineKeyboardMarkup createActionsList(String destination, String backData) {
+        try {
+            var actions = clientService.getList("http://localhost:8082/api/actions", ActionModel.class);
+            var keyboard = inlineKeyboardBuilder.buildListKeyboard(
+                    actions,
+                    ActionModel::getName,
+                    a -> "action:" + destination + a.getId(),
+                    1,
+                    backData
+            );
+
+            return keyboard;
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     private InlineKeyboardMarkup createMainImageKeyboard(Long draftId, List<ImageDraft> images) {
         InlineKeyboardMarkup keyboardMarkup = new InlineKeyboardMarkup();
         List<List<InlineKeyboardButton>> keyboard = new ArrayList<>();
@@ -385,6 +607,11 @@ public class MenuServiceImpl implements MenuService {
         row.clear();
 
         row.add(createButton("\uD83D\uDCDD Изменить по списку", "admin_menu:edit_list"));
+        row.add(createButton("\uD83D\uDCB8 Редактировать акции", "admin_menu:actions"));
+        keyboard.add(new ArrayList<>(row));
+        row.clear();
+
+        row.add(createButton("\uD83D\uDCC9 Статистка", "admin_menu:stats"));
         keyboard.add(new ArrayList<>(row));
         row.clear();
 
@@ -476,7 +703,7 @@ public class MenuServiceImpl implements MenuService {
 
         InlineKeyboardButton backBtn = new InlineKeyboardButton();
         backBtn.setText("\uD83C\uDFE0 Главное меню");
-        backBtn.setCallbackData("main_menu");
+        backBtn.setCallbackData("main_menu:main_menu");
 
         rows.add(List.of(backBtn));
         keyboard.setKeyboard(rows);
@@ -495,12 +722,20 @@ public class MenuServiceImpl implements MenuService {
         row.clear();
 
         row.add(createButton("\uD83D\uDC55 Поиск по категории", "main_menu:categories"));
+        row.add(createButton("\uD83D\uDCB8 Акции", "main_menu:actions"));
+
+        keyboard.add(new ArrayList<>(row));
+        row.clear();
+
+        row.add(createButton("\uD83D\uDED2 Корзина", "main_menu:cart"));
+        keyboard.add(new ArrayList<>(row));
+        row.clear();
 
         if (isAdmin) {
             row.add(createButton("\uD83D\uDD27 Админка", "admin_menu:admin_menu"));
+            keyboard.add(new ArrayList<>(row));
         }
 
-        keyboard.add(new ArrayList<>(row));
         keyboardMarkup.setKeyboard(keyboard);
         return keyboardMarkup;
     }

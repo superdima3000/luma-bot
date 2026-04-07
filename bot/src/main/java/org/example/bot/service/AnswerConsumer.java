@@ -2,6 +2,7 @@ package org.example.bot.service;
 
 import org.example.http.model.dto.ImageFileDto;
 import org.example.http.model.dto.MediaGroupDto;
+import org.example.imageeditor.dto.MediaGroupMessage;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
 import org.telegram.telegrambots.meta.api.methods.GetFile;
 import org.telegram.telegrambots.meta.api.methods.send.SendMediaGroup;
@@ -23,4 +24,7 @@ public interface AnswerConsumer {
     void consumeMediaGroup(MediaGroupDto sendMediaGroup);
     void consumeDownloadFile(ImageFileDto imageFileDto);
     void consumeAnswerPhoto(SendPhoto sendPhoto);
+    void consumeScheduled(SendMessage sendMessage);
+    void consumeMediaGroupForMenu(MediaGroupMessage sendMediaGroup);
+    void consumeDeleteMediaGroup(Long chatId);
 }

@@ -3,6 +3,7 @@ package org.example.node.service.impl;
 import jakarta.validation.OverridesAttribute;
 import org.example.http.model.dto.ImageFileDto;
 import org.example.http.model.dto.MediaGroupDto;
+import org.example.imageeditor.dto.MediaGroupMessage;
 import org.example.node.service.ProducerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -65,5 +66,20 @@ public class ProducerServiceImpl implements ProducerService {
     @Override
     public void producePhoto(SendPhoto sendPhoto) {
         rabbitTemplate.convertAndSend(ANSWER_PHOTO_QUEUE, sendPhoto);
+    }
+
+    @Override
+    public void produceScheduled(SendMessage sendMessage) {
+        rabbitTemplate.convertAndSend(SCHEDULED_QUEUE, sendMessage);
+    }
+
+    @Override
+    public void produceMediaGroupForMenu(MediaGroupMessage images) {
+        rabbitTemplate.convertAndSend(MEDIA_GROUP_FOR_MENU, images);
+    }
+
+    @Override
+    public void produceDeleteMediaGroup(Long chatId) {
+        rabbitTemplate.convertAndSend(DELETE_MEDIA_GROUP, chatId);
     }
 }

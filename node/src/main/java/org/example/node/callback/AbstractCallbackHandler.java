@@ -6,12 +6,18 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.commonjpa.entity.AppUser;
 import org.example.commonjpa.repository.AppUserRepository;
 import org.example.commonjpa.repository.MediaGroupRepository;
+import org.example.commonjpa.service.CartService;
+import org.example.commonjpa.service.ProductStatsService;
+import org.example.commonjpa.service.UserService;
 import org.example.http.model.ImageModel;
 import org.example.http.model.ItemModel;
 import org.example.http.model.dto.MediaGroupDto;
 import org.example.http.service.ClientService;
 import org.example.node.keyboard.InlineKeyboardBuilder;
 import org.example.node.service.*;
+import org.example.node.util.SizeRendererUtil;
+import org.example.node.util.TextParserUtil;
+import org.example.node.util.UserUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
 import org.telegram.telegrambots.meta.api.methods.send.SendMediaGroup;
@@ -36,6 +42,9 @@ public abstract class AbstractCallbackHandler implements CallbackHandler {
     private ProducerService producerService;
 
     @Autowired
+    protected TextParserUtil textParserUtil;
+
+    @Autowired
     protected AdminService adminService;
 
     @Autowired
@@ -52,6 +61,21 @@ public abstract class AbstractCallbackHandler implements CallbackHandler {
 
     @Autowired
     protected AppUserRepository appUserRepository;
+
+    @Autowired
+    protected UserService userService;
+
+    @Autowired
+    protected SizeRendererUtil sizeRendererUtil;
+
+    @Autowired
+    protected CartService cartService;
+
+    @Autowired
+    protected UserUtil userUtil;
+
+    @Autowired
+    protected ProductStatsService productStatsService;
 
     @Override
     public boolean canHandle(String callbackData) {

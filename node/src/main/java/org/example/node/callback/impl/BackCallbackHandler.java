@@ -32,6 +32,7 @@ public class BackCallbackHandler extends AbstractCallbackHandler {
         String data = callbackQuery.getData();
         log.debug("Received data: " + data);
         Long chatId = callbackQuery.getMessage().getChatId();
+        Long userId = callbackQuery.getMessage().getFrom().getId();
         Integer messageId = callbackQuery.getMessage().getMessageId();
 
         String[] parts = data.split(":");
@@ -40,7 +41,14 @@ public class BackCallbackHandler extends AbstractCallbackHandler {
             showBrandsList(chatId, messageId);
         } else if ("category".equals(destination)) {
             showCategoriesList(chatId, messageId);
-        } else if ("items".equals(destination)) {
+        } else if ("admin_actions".equals(destination)) {
+            showAdminActionsMenu(chatId, messageId);
+        } else if ("refuse_cart".equals(destination)) {
+            senderService.deleteMessage(chatId, messageId);
+        } else if ("to_cart".equals(destination)) {
+            showCart(chatId, messageId, userId);
+        }
+        else if ("items".equals(destination)) {
             Long itemId = Long.parseLong(parts[2]);
             String sourceType = parts[3];
             Long sourceId = Long.parseLong(parts[4]);
@@ -55,6 +63,16 @@ public class BackCallbackHandler extends AbstractCallbackHandler {
             }
 
         }
+    }
+
+    private void showCart(Long chatId, Integer messageId, Long userId) {
+        menuService.showCart(chatId, messageId, userId);
+    }
+
+
+    private void showAdminActionsMenu(Long chatId, Integer messageId) {
+        menuService.showActionsMenu(chatId, messageId);
+        senderService.deleteMessage(chatId, messageId);
     }
 
     private void tryDeletingMediaGroup(Long chatId, Long itemId) {

@@ -1,15 +1,14 @@
 package org.example.bot.bot;
 
-import ch.qos.logback.core.encoder.EchoEncoder;
 import lombok.extern.slf4j.Slf4j;
 import org.example.bot.service.UpdateProducer;
 import org.example.bot.util.MessageUtil;
 import org.example.http.model.dto.ImageFileDto;
 import org.example.http.model.dto.MediaGroupDto;
 import org.example.http.model.dto.MediaGroupSentDto;
+import org.example.imageeditor.dto.MediaGroupMessage;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
-import org.telegram.telegrambots.meta.api.methods.GetFile;
 import org.telegram.telegrambots.meta.api.methods.send.SendMediaGroup;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.methods.send.SendPhoto;
@@ -23,9 +22,12 @@ import org.telegram.telegrambots.meta.api.objects.media.InputMedia;
 import org.telegram.telegrambots.meta.api.objects.media.InputMediaPhoto;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import static org.example.myApp.model.RabbitQueue.*;
 
@@ -36,6 +38,7 @@ public class UpdateController {
 
     private final MessageUtil messageUtil;
     private final UpdateProducer updateProducer;
+    private final Map<Long, List<Integer>> sentMessages = new ConcurrentHashMap<>();
 
 
     public UpdateController(MessageUtil messageUtil, UpdateProducer updateProducer) {
@@ -104,6 +107,12 @@ public class UpdateController {
     }
 
     public void setPhotoView(SendPhoto sendPhoto){
+        String stored = sendPhoto.getPhoto().getAttachName();
+        String fileName = stored.startsWith("attach://")
+                ? stored.substring("attach://".length())
+                : stored;
+        String path = "images/" + fileName;
+        sendPhoto.setPhoto(new InputFile(new File(path)));
         lumaBot.sendPhoto(sendPhoto);
     }
 
@@ -190,5 +199,58 @@ public class UpdateController {
 
     private void processTextMessage(Update update) {
         updateProducer.produce(update, TEXT_QUEUE_UPDATE);
+    }
+
+    public void setScheduledView(SendMessage sendMessage) {
+        lumaBot.sendScheduledMessage(sendMessage);
+    }
+
+    public void processMediaGroup(MediaGroupMessage message) {
+        List<InputMedia> mediaList = new ArrayList<>();
+
+        for (int i = 0; i < message.getItems().size(); i++) {
+            MediaGroupMessage.MediaItem item = message.getItems().get(i);
+
+            InputMediaPhoto photo = new InputMediaPhoto();
+            photo.setMedia(new ByteArrayInputStream(item.getImageData()),
+                    item.getCaption() + ".png");
+            photo.setCaption(i == 0 ? item.getCaption() : ""); // caption только у первого
+            mediaList.add(photo);
+        }
+
+        SendMediaGroup sendMediaGroup = new SendMediaGroup();
+        sendMediaGroup.setChatId(message.getChatId());
+        sendMediaGroup.setMedias(mediaList);
+
+        lumaBot.sendMediaGroupForMenu(sendMediaGroup, message);
+
+        createControlMessage(message);
+
+    }
+
+    private void createControlMessage(MediaGroupMessage message) {
+        var keyboard = message.getKeyboard();
+        SendMessage sendMessage = new SendMessage();
+        sendMessage.setChatId(message.getChatId());
+        sendMessage.setText("Выберите вещь: ");
+        sendMessage.setReplyMarkup(keyboard);
+        sendMessage.setParseMode("HTML");
+        lumaBot.sendMessage(sendMessage);
+    }
+
+    public void addToQueue(List<Integer> telegramIds, MediaGroupMessage message) {
+        sentMessages.put(message.getChatId(), telegramIds);
+    }
+
+    public void deleteMediaGroup(Long chatId){
+        List<Integer> ids = sentMessages.remove(chatId);
+        if (ids == null) return;
+
+        for (Integer tgMsgId : ids) {
+            lumaBot.deleteMessage(DeleteMessage.builder()
+                    .chatId(chatId)
+                    .messageId(tgMsgId)
+                    .build());
+        }
     }
 }

@@ -40,11 +40,30 @@ public interface AdminService {
     void finalizeEditSizes(Long chatId, Integer messageId, Long userId);
     void editItemImages(Long chatId, Integer messageId, Long userId);
     void editItemImagesAdd(Long chatId, Integer messageId, Long userId, List<PhotoSize> photo);
+
+    void finalizeAddAction(Long chatId, Long userId, Integer messageId);
+
     void editItemImagesRemoveMenu(Long chatId, Integer messageId, Long userId);
     void editItemImagesRemove(Long chatId, Integer messageId, Long userId, Long imageId);
     void finalizeEditImages(Long chatId, Integer messageId, Long userId, Long imageId);
     void finalizeEditItem(Long chatId, Integer messageId, Long userId, Long itemId);
     void editItemImagesAddProceed(Long chatId, Long userId, ImageFileDto dto);
-
     void choseMainImage(Long chatId, Integer messageId, Long userId);
+    void addAction(Long chatId, Integer messageId, Long userId);
+    void addActionName(Long chatId, Integer messageId, Long id, String text);
+    void addActionDescription(Long chatId, Integer messageId, Long userId, String text);
+    void addActionImage(Long chatId, Integer messageId, Long userId, List<PhotoSize> photo);
+    void removeAction(Long chatId, Integer messageId, Long userId);
+    void removeActionProceed(Long chatId, Integer messageId, Long actionId);
+    void editAction(Long chatId, Integer messageId, Long userId, Long actionId);
+
+    void editActionName(Long chatId, Integer messageId, Long userId, String text);
+
+    void editActionText(Long chatId, Integer messageId, Long userId, String text);
+
+    void editActionImage(Long chatId, Integer messageId, Long userId, List<PhotoSize> photo);
+
+    void editActionImageProceed(Long chatId, Long userId, ImageFileDto dto);
+
+    void finalizeEditAction(Long chatId, Integer messageId, Long userId);
 }

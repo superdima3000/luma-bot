@@ -2,12 +2,13 @@ package org.example.bot.bot;
 
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
+import org.example.bot.util.TaskSchedulerUtil;
 import org.example.http.model.dto.ImageFileDto;
+import org.example.imageeditor.dto.MediaGroupMessage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
-import org.telegram.telegrambots.meta.api.methods.GetFile;
 import org.telegram.telegrambots.meta.api.methods.send.SendMediaGroup;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.methods.send.SendPhoto;
@@ -26,15 +27,17 @@ import java.util.List;
 @Slf4j
 public class LumaBot extends TelegramLongPollingBot {
 
+    private final TaskSchedulerUtil taskSchedulerUtil;
     @Value("${telegram.bot.username}")
     private String botUsername;
 
     private UpdateController updateController;
 
     public LumaBot(@Value("${telegram.bot.token}") String botToken,
-                   UpdateController updateController) {
+                   UpdateController updateController, TaskSchedulerUtil taskSchedulerUtil) {
         super(botToken);
         this.updateController = updateController;
+        this.taskSchedulerUtil = taskSchedulerUtil;
     }
 
     @PostConstruct
@@ -141,5 +144,31 @@ public class LumaBot extends TelegramLongPollingBot {
                 log.error("Failed to send photo{}", e.getMessage());
             }
         }
+    }
+
+    public void sendScheduledMessage(SendMessage sendMessage) {
+        if (sendMessage != null) {
+            try {
+                var msg = execute(sendMessage);
+                taskSchedulerUtil.deleteAfterDelay(msg, 2000);
+            } catch (TelegramApiException e) {
+                log.error("Failed to send message {}", e.getMessage());
+            }
+        }
+    }
+
+    public void sendMediaGroupForMenu(SendMediaGroup sendMediaGroup, MediaGroupMessage message) {
+
+        try {
+            var sentList = execute(sendMediaGroup);
+            List<Integer> telegramIds = sentList.stream()
+                    .map(Message::getMessageId)
+                    .toList();
+
+            updateController.addToQueue(telegramIds, message);
+        } catch (TelegramApiException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }

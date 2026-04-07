@@ -15,4 +15,7 @@ public class RabbitQueue {
     public static final String DOWNLOAD_FILE_QUEUE = "download_file_queue";
     public static final String IMAGE_DOWNLOADED_QUEUE = "image_downloaded_queue";
     public static final String ANSWER_PHOTO_QUEUE = "answer_photo_queue";
+    public static final String SCHEDULED_QUEUE = "scheduled_queue";
+    public static final String MEDIA_GROUP_FOR_MENU = "media_group_for_menu";
+    public static final String DELETE_MEDIA_GROUP = "delete_media_group";
 }

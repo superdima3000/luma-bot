@@ -1,21 +1,67 @@
-20:19:37.166 [main] INFO  org.example.node.NodeApplication - Starting NodeApplication using Java 23 with PID 23976 (D:\jprojects\myApp\node\build\classes\java\main started by d in D:\jprojects\myApp)
-20:19:37.170 [main] DEBUG org.example.node.NodeApplication - Running with Spring Boot v3.5.3, Spring v6.2.8
-20:19:37.172 [main] INFO  org.example.node.NodeApplication - No active profile set, falling back to 1 default profile: "default"
-20:19:37.815 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-20:19:37.869 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 44 ms. Found 4 JPA repository interfaces.
-20:19:38.649 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8085 (http)
-20:19:38.669 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-20:19:38.671 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
-20:19:38.739 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-20:19:38.740 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1478 ms
-20:19:38.914 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-20:19:38.972 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.18.Final
-20:19:39.019 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-20:19:39.395 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-20:19:39.429 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-20:19:39.594 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@699d96bc
-20:19:39.596 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-20:19:39.679 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+00:06:08.690 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:06:08.692 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
+00:06:08.755 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
+00:06:08.772 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
+00:06:08.825 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20A18%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
+00:06:08.827 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
+00:06:15.418 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+00:06:22.860 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:06:22.860 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
+00:06:22.860 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
+00:06:22.927 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:06:48.747 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:06:48.748 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
+00:06:48.843 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
+00:06:48.890 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
+00:06:48.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20A18%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
+00:06:48.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
+00:06:55.585 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+00:11:47.627 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:11:47.627 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
+00:11:47.627 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
+00:11:47.649 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:17:13.666 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:17:13.667 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:24:stock:0
+00:17:13.711 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/24
+00:17:13.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/24/images
+00:17:13.752 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20Active%20Jacket%20J140%20Brown%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
+00:17:13.752 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
+00:17:49.746 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+00:41:37.925 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:41:37.928 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:41:37.931 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:41:37.933 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:41:37.935 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:41:37.937 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:41:38.248 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:41:38.264 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:41:38.326 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:41:38.326 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:41:38.419 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:41:38.902 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:41:38.904 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+00:41:38.915 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+00:41:38.944 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+00:41:38.953 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+00:41:38.957 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+00:41:49.980 [main] INFO  org.example.node.NodeApplication - Starting NodeApplication using Java 23 with PID 21600 (D:\jprojects\myApp\node\build\classes\java\main started by d in D:\jprojects\myApp)
+00:41:49.982 [main] DEBUG org.example.node.NodeApplication - Running with Spring Boot v3.5.3, Spring v6.2.8
+00:41:49.984 [main] INFO  org.example.node.NodeApplication - No active profile set, falling back to 1 default profile: "default"
+00:41:50.742 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+00:41:50.865 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 109 ms. Found 7 JPA repository interfaces.
+00:41:51.747 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8085 (http)
+00:41:51.772 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+00:41:51.773 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+00:41:51.837 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+00:41:51.838 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1779 ms
+00:41:52.057 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+00:41:52.134 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.18.Final
+00:41:52.178 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+00:41:52.578 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+00:41:52.625 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+00:41:52.818 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6e794f53
+00:41:52.822 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+00:41:52.933 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 18.0
@@ -23,514 +69,168 @@
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-20:19:40.957 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-20:19:41.246 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-20:19:41.838 [main] INFO  o.e.n.c.CallbackQueryDispatcher - Registered 6 callback handlers
-20:19:41.883 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-20:19:41.913 [main] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-20:19:42.203 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8085 (http) with context path '/'
-20:19:42.206 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.240 [main] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Broker not available; cannot force queue declarations during start: java.net.ConnectException: Connection refused: getsockopt
-20:19:42.247 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.271 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.272 [main] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Broker not available; cannot force queue declarations during start: java.net.ConnectException: Connection refused: getsockopt
-20:19:42.273 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.274 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.275 [main] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Broker not available; cannot force queue declarations during start: java.net.ConnectException: Connection refused: getsockopt
-20:19:42.276 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-1] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.276 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.277 [main] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Broker not available; cannot force queue declarations during start: java.net.ConnectException: Connection refused: getsockopt
-20:19:42.278 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.279 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.317 [main] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Broker not available; cannot force queue declarations during start: java.net.ConnectException: Connection refused: getsockopt
-20:19:42.318 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-1] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.333 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.334 [main] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Broker not available; cannot force queue declarations during start: java.net.ConnectException: Connection refused: getsockopt
-20:19:42.334 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:42.339 [main] INFO  org.example.node.NodeApplication - Started NodeApplication in 5.787 seconds (process running for 6.642)
-20:19:47.337 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:47.343 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@1ddf9fd: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:47.344 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:47.352 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-1] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:47.352 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:47.352 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-1] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@39ff4421: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:47.353 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@9742012: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:47.352 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:47.353 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@5205b3e2: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:47.384 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:47.400 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-1] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:47.400 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-1] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@6b9f5dcf: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:47.400 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:47.402 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:47.415 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:47.416 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@2552cb80: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:47.416 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:47.418 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:52.404 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:52.404 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@1be5c7a8: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:52.406 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-3] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:52.514 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:52.514 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@11821bf2: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:52.514 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:52.514 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@4ec77ad2: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:52.515 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-3] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:52.516 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-3] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:52.608 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:52.608 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:52.608 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:52.608 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@772b3f9b: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:52.608 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@b6dffe: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:52.608 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@6d4025a8: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:52.610 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-3] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:52.611 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-3] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:52.639 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-3] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:57.524 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-3] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:57.525 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-3] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@2ba646d0: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:57.527 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-4] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:57.615 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-3] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:57.615 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-3] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:57.616 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-3] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@39c10407: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:57.616 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-3] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@54724559: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:57.617 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-4] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:57.647 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-4] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:57.726 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-3] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:57.726 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-3] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:57.726 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-3] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@39a5c64a: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:57.726 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-3] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@5cffc460: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:57.727 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-4] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:57.743 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-4] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:19:57.758 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-3] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:19:57.758 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-3] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@5d2af0f3: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:19:57.760 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-4] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:02.663 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-4] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:02.663 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-4] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@735662f7: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:02.664 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-5] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:02.743 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-4] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:02.743 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-4] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@7ec06cc: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:02.744 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-5] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:02.790 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-4] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:02.791 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-4] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@53aa9f93: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:02.793 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-5] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:02.821 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-4] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:02.821 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-4] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@aba8f77: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:02.823 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-5] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:02.837 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-4] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:02.838 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-4] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@1b24f749: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:02.842 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-5] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:02.868 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-4] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:02.868 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-4] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@6d0858a0: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:02.869 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-5] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:07.764 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-5] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:07.764 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-5] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@140e0b67: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:07.766 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-6] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:07.889 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-5] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:07.889 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-5] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@3d13fb06: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:07.893 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-6] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:07.952 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-5] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:07.955 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-5] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@4fe876dd: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:07.956 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-6] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:07.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-5] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:07.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-5] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:07.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-5] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:07.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-5] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@564ed539: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:07.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-5] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@3d449ab1: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:07.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-5] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@254b64e6: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:07.968 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-6] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:07.998 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-6] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:08.014 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-6] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:12.850 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-6] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:12.850 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-6] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@9542a54: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:12.852 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-7] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:13.007 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-6] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:13.010 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-6] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@3bbf6076: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:13.012 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:13.054 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-6] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:13.054 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-6] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:13.054 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-6] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@bf44d83: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:13.055 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-6] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@71dd8a9f: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:13.056 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-7] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:13.058 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-7] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:13.101 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-6] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:13.101 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-6] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@2e004c0b: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:13.102 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-7] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:13.132 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-6] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:13.132 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-6] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@759bb6dc: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:13.134 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:17.958 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-7] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:17.958 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-7] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@149bf5ac: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:17.959 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-8] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:18.132 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:18.132 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@380b529a: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:18.133 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-8] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:18.163 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-7] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:18.163 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-7] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:18.163 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-7] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@1cbc70d2: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:18.163 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-7] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@3641870c: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:18.164 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-8] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:18.170 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-8] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:18.211 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-7] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:18.211 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-7] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@62ef1b45: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:18.212 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-8] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:18.226 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it. Exception summary: org.springframework.amqp.AmqpConnectException: java.net.ConnectException: Connection refused: getsockopt
-20:20:18.226 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@5bbe5c47: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:18.227 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-8] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:23.064 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-8] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it
-org.springframework.amqp.AmqpIOException: java.io.IOException
-	at org.springframework.amqp.rabbit.support.RabbitExceptionTranslator.convertRabbitAccessException(RabbitExceptionTranslator.java:70)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:632)
-	at org.springframework.amqp.rabbit.connection.CachingConnectionFactory.createConnection(CachingConnectionFactory.java:726)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.createConnection(ConnectionFactoryUtils.java:257)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils$RabbitResourceFactory.createConnection(ConnectionFactoryUtils.java:345)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.doGetTransactionalResourceHolder(ConnectionFactoryUtils.java:140)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:102)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:85)
-	at org.springframework.amqp.rabbit.listener.BlockingQueueConsumer.start(BlockingQueueConsumer.java:625)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.initialize(SimpleMessageListenerContainer.java:1482)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.run(SimpleMessageListenerContainer.java:1322)
-	at java.base/java.lang.Thread.run(Thread.java:1575)
-Caused by: java.io.IOException: null
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:140)
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:136)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:406)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1251)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1198)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connectAddresses(AbstractConnectionFactory.java:678)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connect(AbstractConnectionFactory.java:647)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:593)
-	... 10 common frames omitted
-Caused by: com.rabbitmq.client.ShutdownSignalException: connection error
-	at com.rabbitmq.utility.ValueOrException.getValue(ValueOrException.java:66)
-	at com.rabbitmq.utility.BlockingValueOrException.uninterruptibleGetValue(BlockingValueOrException.java:36)
-	at com.rabbitmq.client.impl.AMQChannel$BlockingRpcContinuation.getReply(AMQChannel.java:552)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:336)
-	... 15 common frames omitted
-Caused by: java.io.EOFException: null
-	at java.base/java.io.DataInputStream.readUnsignedByte(DataInputStream.java:297)
-	at com.rabbitmq.client.impl.Frame.readFrom(Frame.java:91)
-	at com.rabbitmq.client.impl.SocketFrameHandler.readFrame(SocketFrameHandler.java:199)
-	at com.rabbitmq.client.impl.AMQConnection$MainLoop.run(AMQConnection.java:687)
-	... 1 common frames omitted
-20:20:23.070 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@13c99870: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:23.071 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-20:20:23.166 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] INFO  o.s.a.r.c.CachingConnectionFactory - Created new connection: rabbitConnectionFactory#17f7a1af:54/SimpleConnection@19f6cc49 [delegate=amqp://superdima3000@127.0.0.1:5672/, localPort=39554]
-20:20:23.250 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-8] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it
-org.springframework.amqp.AmqpIOException: java.io.IOException
-	at org.springframework.amqp.rabbit.support.RabbitExceptionTranslator.convertRabbitAccessException(RabbitExceptionTranslator.java:70)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:632)
-	at org.springframework.amqp.rabbit.connection.CachingConnectionFactory.createConnection(CachingConnectionFactory.java:726)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.createConnection(ConnectionFactoryUtils.java:257)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils$RabbitResourceFactory.createConnection(ConnectionFactoryUtils.java:345)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.doGetTransactionalResourceHolder(ConnectionFactoryUtils.java:140)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:102)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:85)
-	at org.springframework.amqp.rabbit.listener.BlockingQueueConsumer.start(BlockingQueueConsumer.java:625)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.initialize(SimpleMessageListenerContainer.java:1482)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.run(SimpleMessageListenerContainer.java:1322)
-	at java.base/java.lang.Thread.run(Thread.java:1575)
-Caused by: java.io.IOException: null
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:140)
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:136)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:406)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1251)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1198)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connectAddresses(AbstractConnectionFactory.java:678)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connect(AbstractConnectionFactory.java:647)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:593)
-	... 10 common frames omitted
-Caused by: com.rabbitmq.client.ShutdownSignalException: connection error
-	at com.rabbitmq.utility.ValueOrException.getValue(ValueOrException.java:66)
-	at com.rabbitmq.utility.BlockingValueOrException.uninterruptibleGetValue(BlockingValueOrException.java:36)
-	at com.rabbitmq.client.impl.AMQChannel$BlockingRpcContinuation.getReply(AMQChannel.java:552)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:336)
-	... 15 common frames omitted
-Caused by: java.io.EOFException: null
-	at java.base/java.io.DataInputStream.readUnsignedByte(DataInputStream.java:297)
-	at com.rabbitmq.client.impl.Frame.readFrom(Frame.java:91)
-	at com.rabbitmq.client.impl.SocketFrameHandler.readFrame(SocketFrameHandler.java:199)
-	at com.rabbitmq.client.impl.AMQConnection$MainLoop.run(AMQConnection.java:687)
-	... 1 common frames omitted
-20:20:23.251 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@282d06d6: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:23.250 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-8] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it
-org.springframework.amqp.AmqpIOException: java.io.IOException
-	at org.springframework.amqp.rabbit.support.RabbitExceptionTranslator.convertRabbitAccessException(RabbitExceptionTranslator.java:70)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:632)
-	at org.springframework.amqp.rabbit.connection.CachingConnectionFactory.createConnection(CachingConnectionFactory.java:726)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.createConnection(ConnectionFactoryUtils.java:257)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils$RabbitResourceFactory.createConnection(ConnectionFactoryUtils.java:345)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.doGetTransactionalResourceHolder(ConnectionFactoryUtils.java:140)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:102)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:85)
-	at org.springframework.amqp.rabbit.listener.BlockingQueueConsumer.start(BlockingQueueConsumer.java:625)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.initialize(SimpleMessageListenerContainer.java:1482)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.run(SimpleMessageListenerContainer.java:1322)
-	at java.base/java.lang.Thread.run(Thread.java:1575)
-Caused by: java.io.IOException: null
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:140)
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:136)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:406)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1251)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1198)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connectAddresses(AbstractConnectionFactory.java:678)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connect(AbstractConnectionFactory.java:647)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:593)
-	... 10 common frames omitted
-Caused by: com.rabbitmq.client.ShutdownSignalException: connection error
-	at com.rabbitmq.utility.ValueOrException.getValue(ValueOrException.java:66)
-	at com.rabbitmq.utility.BlockingValueOrException.uninterruptibleGetValue(BlockingValueOrException.java:36)
-	at com.rabbitmq.client.impl.AMQChannel$BlockingRpcContinuation.getReply(AMQChannel.java:552)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:336)
-	... 15 common frames omitted
-Caused by: java.io.EOFException: null
-	at java.base/java.io.DataInputStream.readUnsignedByte(DataInputStream.java:297)
-	at com.rabbitmq.client.impl.Frame.readFrom(Frame.java:91)
-	at com.rabbitmq.client.impl.SocketFrameHandler.readFrame(SocketFrameHandler.java:199)
-	at com.rabbitmq.client.impl.AMQConnection$MainLoop.run(AMQConnection.java:687)
-	... 1 common frames omitted
-20:20:23.251 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@33bc746b: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:23.251 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-8] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it
-org.springframework.amqp.AmqpIOException: java.io.IOException
-	at org.springframework.amqp.rabbit.support.RabbitExceptionTranslator.convertRabbitAccessException(RabbitExceptionTranslator.java:70)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:632)
-	at org.springframework.amqp.rabbit.connection.CachingConnectionFactory.createConnection(CachingConnectionFactory.java:726)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.createConnection(ConnectionFactoryUtils.java:257)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils$RabbitResourceFactory.createConnection(ConnectionFactoryUtils.java:345)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.doGetTransactionalResourceHolder(ConnectionFactoryUtils.java:140)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:102)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:85)
-	at org.springframework.amqp.rabbit.listener.BlockingQueueConsumer.start(BlockingQueueConsumer.java:625)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.initialize(SimpleMessageListenerContainer.java:1482)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.run(SimpleMessageListenerContainer.java:1322)
-	at java.base/java.lang.Thread.run(Thread.java:1575)
-Caused by: java.io.IOException: null
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:140)
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:136)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:406)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1251)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1198)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connectAddresses(AbstractConnectionFactory.java:678)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connect(AbstractConnectionFactory.java:647)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:593)
-	... 10 common frames omitted
-Caused by: com.rabbitmq.client.ShutdownSignalException: connection error
-	at com.rabbitmq.utility.ValueOrException.getValue(ValueOrException.java:66)
-	at com.rabbitmq.utility.BlockingValueOrException.uninterruptibleGetValue(BlockingValueOrException.java:36)
-	at com.rabbitmq.client.impl.AMQChannel$BlockingRpcContinuation.getReply(AMQChannel.java:552)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:336)
-	... 15 common frames omitted
-Caused by: java.io.EOFException: null
-	at java.base/java.io.DataInputStream.readUnsignedByte(DataInputStream.java:297)
-	at com.rabbitmq.client.impl.Frame.readFrom(Frame.java:91)
-	at com.rabbitmq.client.impl.SocketFrameHandler.readFrame(SocketFrameHandler.java:199)
-	at com.rabbitmq.client.impl.AMQConnection$MainLoop.run(AMQConnection.java:687)
-	... 1 common frames omitted
-20:20:23.252 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@4a4588d2: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:23.299 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-8] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it
-org.springframework.amqp.AmqpIOException: java.io.IOException
-	at org.springframework.amqp.rabbit.support.RabbitExceptionTranslator.convertRabbitAccessException(RabbitExceptionTranslator.java:70)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:632)
-	at org.springframework.amqp.rabbit.connection.CachingConnectionFactory.createConnection(CachingConnectionFactory.java:726)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.createConnection(ConnectionFactoryUtils.java:257)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils$RabbitResourceFactory.createConnection(ConnectionFactoryUtils.java:345)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.doGetTransactionalResourceHolder(ConnectionFactoryUtils.java:140)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:102)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:85)
-	at org.springframework.amqp.rabbit.listener.BlockingQueueConsumer.start(BlockingQueueConsumer.java:625)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.initialize(SimpleMessageListenerContainer.java:1482)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.run(SimpleMessageListenerContainer.java:1322)
-	at java.base/java.lang.Thread.run(Thread.java:1575)
-Caused by: java.io.IOException: null
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:140)
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:136)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:406)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1251)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1198)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connectAddresses(AbstractConnectionFactory.java:678)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connect(AbstractConnectionFactory.java:647)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:593)
-	... 10 common frames omitted
-Caused by: com.rabbitmq.client.ShutdownSignalException: connection error
-	at com.rabbitmq.utility.ValueOrException.getValue(ValueOrException.java:66)
-	at com.rabbitmq.utility.BlockingValueOrException.uninterruptibleGetValue(BlockingValueOrException.java:36)
-	at com.rabbitmq.client.impl.AMQChannel$BlockingRpcContinuation.getReply(AMQChannel.java:552)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:336)
-	... 15 common frames omitted
-Caused by: java.io.EOFException: null
-	at java.base/java.io.DataInputStream.readUnsignedByte(DataInputStream.java:297)
-	at com.rabbitmq.client.impl.Frame.readFrom(Frame.java:91)
-	at com.rabbitmq.client.impl.SocketFrameHandler.readFrame(SocketFrameHandler.java:199)
-	at com.rabbitmq.client.impl.AMQConnection$MainLoop.run(AMQConnection.java:687)
-	... 1 common frames omitted
-20:20:23.299 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-8] WARN  o.s.a.r.l.SimpleMessageListenerContainer - Consumer raised exception, processing can restart if the connection factory supports it
-org.springframework.amqp.AmqpIOException: java.io.IOException
-	at org.springframework.amqp.rabbit.support.RabbitExceptionTranslator.convertRabbitAccessException(RabbitExceptionTranslator.java:70)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:632)
-	at org.springframework.amqp.rabbit.connection.CachingConnectionFactory.createConnection(CachingConnectionFactory.java:726)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.createConnection(ConnectionFactoryUtils.java:257)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils$RabbitResourceFactory.createConnection(ConnectionFactoryUtils.java:345)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.doGetTransactionalResourceHolder(ConnectionFactoryUtils.java:140)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:102)
-	at org.springframework.amqp.rabbit.connection.ConnectionFactoryUtils.getTransactionalResourceHolder(ConnectionFactoryUtils.java:85)
-	at org.springframework.amqp.rabbit.listener.BlockingQueueConsumer.start(BlockingQueueConsumer.java:625)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.initialize(SimpleMessageListenerContainer.java:1482)
-	at org.springframework.amqp.rabbit.listener.SimpleMessageListenerContainer$AsyncMessageProcessingConsumer.run(SimpleMessageListenerContainer.java:1322)
-	at java.base/java.lang.Thread.run(Thread.java:1575)
-Caused by: java.io.IOException: null
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:140)
-	at com.rabbitmq.client.impl.AMQChannel.wrap(AMQChannel.java:136)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:406)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1251)
-	at com.rabbitmq.client.ConnectionFactory.newConnection(ConnectionFactory.java:1198)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connectAddresses(AbstractConnectionFactory.java:678)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.connect(AbstractConnectionFactory.java:647)
-	at org.springframework.amqp.rabbit.connection.AbstractConnectionFactory.createBareConnection(AbstractConnectionFactory.java:593)
-	... 10 common frames omitted
-Caused by: com.rabbitmq.client.ShutdownSignalException: connection error
-	at com.rabbitmq.utility.ValueOrException.getValue(ValueOrException.java:66)
-	at com.rabbitmq.utility.BlockingValueOrException.uninterruptibleGetValue(BlockingValueOrException.java:36)
-	at com.rabbitmq.client.impl.AMQChannel$BlockingRpcContinuation.getReply(AMQChannel.java:552)
-	at com.rabbitmq.client.impl.AMQConnection.start(AMQConnection.java:336)
-	... 15 common frames omitted
-Caused by: java.io.EOFException: null
-	at java.base/java.io.DataInputStream.readUnsignedByte(DataInputStream.java:297)
-	at com.rabbitmq.client.impl.Frame.readFrom(Frame.java:91)
-	at com.rabbitmq.client.impl.SocketFrameHandler.readFrame(SocketFrameHandler.java:199)
-	at com.rabbitmq.client.impl.AMQConnection$MainLoop.run(AMQConnection.java:687)
-	... 1 common frames omitted
-20:20:23.301 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@305d8c2f: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:23.301 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Restarting Consumer@6dc2bb7e: tags=[[]], channel=null, acknowledgeMode=AUTO local queue size=0
-20:20:26.351 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
-20:20:26.352 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
-20:20:26.599 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:20:28.536 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:20:28.536 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
-20:20:28.536 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-20:20:29.002 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:20:30.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:20:30.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
-20:20:30.182 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
-20:20:30.194 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
-20:20:30.194 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-20:20:31.324 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:20:32.624 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:20:32.624 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
-20:20:32.624 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
-20:20:32.649 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-20:20:32.707 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:20:34.200 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:20:34.200 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:23:stock:0
-20:20:34.220 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/23
-20:20:34.229 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/23/images
-20:20:34.229 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-20:20:40.449 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:20:59.328 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:20:59.328 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:23:stock:0
-20:20:59.328 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:23:stock:0
-20:20:59.344 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-20:20:59.401 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:21:02.755 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:21:02.755 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:24:stock:0
-20:21:02.809 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/24
-20:21:02.827 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/24/images
-20:21:02.827 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-20:21:13.367 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:21:38.693 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:21:38.693 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu:24
-20:21:38.705 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
-20:21:38.708 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:21:40.772 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:21:40.772 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:admin_menu
-20:21:40.773 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:21:42.435 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:21:42.435 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit
-20:21:46.220 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
-20:21:46.220 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
-20:21:46.290 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:21:49.421 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:21:49.421 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:item:23
-20:21:55.673 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:21:59.892 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:21:59.892 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_save:409
-20:21:59.934 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.AdminServiceImpl - originalId: 23
-20:22:00.223 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:22:01.537 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:22:01.537 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit
-20:22:05.007 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
-20:22:05.007 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
-20:22:05.067 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:22:06.681 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:22:06.681 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:item:24
-20:22:17.545 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:22:33.542 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:22:33.542 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_images:410
-20:22:33.576 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.MenuServiceImpl - received image list: [ImageModel(id=null, image=images/carhartt_j140_brown_1.jpg, isMain=null), ImageModel(id=null, image=images/carhartt_j140_brown_2.jpg, isMain=null), ImageModel(id=null, image=images/carhartt_j140_brown_3.jpg, isMain=null), ImageModel(id=null, image=images/carhartt_j140_brown_4.jpg, isMain=null), ImageModel(id=null, image=images/img_AgACAgIAAxkBAAIW0mlFTrhvPJGQ_MaiOoBpOMz95LNjAALkDGsb6U8oShKZa2SE0esFAQADAgADeQADNgQ.jpg, isMain=null)]
-20:22:41.995 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:22:44.372 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:22:44.372 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_images_delete:410
-20:22:55.832 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:23:05.732 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:23:05.732 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:delete_image:410:678
-20:23:05.794 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.MenuServiceImpl - received image list: [ImageModel(id=null, image=images/carhartt_j140_brown_1.jpg, isMain=null), ImageModel(id=null, image=images/carhartt_j140_brown_2.jpg, isMain=null), ImageModel(id=null, image=images/carhartt_j140_brown_3.jpg, isMain=null), ImageModel(id=null, image=images/carhartt_j140_brown_4.jpg, isMain=null)]
-20:23:14.450 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:23:16.451 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:23:16.452 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_images_ready:410
-20:23:24.646 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:23:27.118 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:23:27.118 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:main_image:410:674
-20:23:35.129 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:23:36.324 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:23:36.325 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_save:410
-20:23:36.345 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.AdminServiceImpl - originalId: 24
-20:23:36.468 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:23:38.118 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:23:38.118 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
-20:23:38.118 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
-20:23:38.134 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:23:39.433 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:23:39.433 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
-20:23:39.433 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-20:23:39.515 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:23:41.701 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:23:41.701 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:24:stock:0
-20:23:41.716 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/24
-20:23:41.724 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/24/images
-20:23:41.724 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-20:23:49.812 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:04.588 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:04.588 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu:24
-20:24:04.617 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
-20:24:04.621 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:05.877 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:05.877 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:admin_menu
-20:24:05.879 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:09.354 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:09.354 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit
-20:24:12.351 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
-20:24:12.351 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
-20:24:12.372 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:15.175 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:15.175 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
-20:24:15.175 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
-20:24:15.180 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:16.126 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:16.126 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:admin_menu
-20:24:16.126 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:17.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:17.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit
-20:24:18.323 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
-20:24:18.323 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
-20:24:18.361 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:20.036 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:20.036 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:item:23
-20:24:25.301 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:30.258 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:30.258 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_save:411
-20:24:30.287 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.AdminServiceImpl - originalId: 23
-20:24:30.365 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:33.796 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:33.796 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit
-20:24:36.392 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
-20:24:36.392 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
-20:24:36.422 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-20:24:38.823 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-20:24:38.823 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-9] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:item:24
-20:24:46.484 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-9] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+00:41:54.433 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+00:41:54.539 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Warning Code: 0, SQLState: 00000
+00:41:54.539 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - constraint "ukswy9w4hyxjdyfhtj419kujatr" of relation "product_stats" does not exist, skipping
+00:41:54.903 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+00:41:55.756 [main] INFO  o.e.n.c.CallbackQueryDispatcher - Registered 8 callback handlers
+00:41:55.816 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+00:41:55.871 [main] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+00:41:57.129 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8085 (http) with context path '/'
+00:41:57.155 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
+00:41:57.571 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Created new connection: rabbitConnectionFactory#7a57c5d9:0/SimpleConnection@3687f6b6 [delegate=amqp://superdima3000@127.0.0.1:5672/, localPort=15408]
+00:41:57.901 [main] INFO  org.example.node.NodeApplication - Started NodeApplication in 8.583 seconds (process running for 9.515)
+00:42:02.498 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:42:02.498 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:24:stock:0
+00:42:02.498 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:24:stock:0
+00:42:02.897 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:42:36.869 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:42:36.869 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
+00:42:36.908 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
+00:42:36.927 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
+00:42:36.945 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20A18%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
+00:42:36.946 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
+00:42:44.934 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+00:44:04.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:44:04.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
+00:44:04.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
+00:44:04.170 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:45:01.687 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:45:01.688 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
+00:45:01.770 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
+00:45:01.811 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
+00:45:01.844 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20A18%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
+00:45:01.845 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
+00:45:10.374 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+00:45:46.950 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
+00:45:46.950 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
+00:45:48.281 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
+00:45:48.281 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
+00:45:48.326 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:45:50.076 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:45:50.076 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+00:45:50.077 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:46:14.871 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:46:14.871 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+00:46:14.872 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 853114124
+00:46:14.877 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:46:51.401 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:46:51.402 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
+00:46:51.402 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
+00:46:51.422 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:46:54.442 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:46:54.442 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+00:46:54.442 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:47:54.535 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:47:54.539 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:47:54.542 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:47:54.544 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:47:54.547 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:47:54.550 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:47:54.568 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:47:54.615 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:47:54.928 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:47:55.240 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:47:55.287 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:47:55.287 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:47:55.289 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+00:47:55.291 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+00:47:55.331 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+00:47:55.335 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+00:47:55.339 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+00:48:02.796 [main] INFO  org.example.node.NodeApplication - Starting NodeApplication using Java 23 with PID 14384 (D:\jprojects\myApp\node\build\classes\java\main started by d in D:\jprojects\myApp)
+00:48:02.798 [main] DEBUG org.example.node.NodeApplication - Running with Spring Boot v3.5.3, Spring v6.2.8
+00:48:02.799 [main] INFO  org.example.node.NodeApplication - No active profile set, falling back to 1 default profile: "default"
+00:48:03.443 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+00:48:03.506 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 52 ms. Found 7 JPA repository interfaces.
+00:48:04.272 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8085 (http)
+00:48:04.289 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+00:48:04.289 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+00:48:04.342 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+00:48:04.342 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1473 ms
+00:48:04.494 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+00:48:04.568 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.18.Final
+00:48:04.604 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+00:48:04.962 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+00:48:05.001 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+00:48:05.165 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2bfa17b0
+00:48:05.166 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+00:48:05.256 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 18.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+00:48:06.487 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+00:48:06.567 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Warning Code: 0, SQLState: 00000
+00:48:06.567 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - constraint "ukswy9w4hyxjdyfhtj419kujatr" of relation "product_stats" does not exist, skipping
+00:48:06.884 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+00:48:07.617 [main] INFO  o.e.n.c.CallbackQueryDispatcher - Registered 8 callback handlers
+00:48:07.693 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+00:48:07.771 [main] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+00:48:08.162 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8085 (http) with context path '/'
+00:48:08.166 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
+00:48:08.222 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Created new connection: rabbitConnectionFactory#4c5c0306:0/SimpleConnection@996293a [delegate=amqp://superdima3000@127.0.0.1:5672/, localPort=28992]
+00:48:08.314 [main] INFO  org.example.node.NodeApplication - Started NodeApplication in 6.035 seconds (process running for 6.82)
+00:48:08.511 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:48:08.513 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:25:stock:0
+00:48:08.625 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/25
+00:48:08.638 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/25/images
+00:48:08.839 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20Shamrook%20Hoodie%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
+00:48:08.840 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
+00:48:24.763 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:48:41.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:48:41.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+00:48:41.730 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+00:48:41.801 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+00:48:57.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:48:57.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:25:stock:0
+00:48:57.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:25:stock:0
+00:48:57.219 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:49:21.575 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:49:21.575 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+00:49:21.576 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 853114124
+00:49:21.581 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:49:25.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:49:25.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:brands
+00:49:25.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showBrandsList
+00:49:25.799 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:49:28.110 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:49:28.110 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: brands:26
+00:49:28.140 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:49:31.016 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:49:31.016 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:brand:26
+00:49:31.017 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:brand:26
+00:49:31.017 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Showing brands list
+00:49:31.017 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showBrandsList
+00:49:31.025 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:49:32.721 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:49:32.721 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+00:49:32.722 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 853114124
+00:49:32.732 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:49:33.824 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:49:33.824 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+00:49:33.824 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
+00:50:21.073 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+00:50:21.073 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+00:50:21.073 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 853114124
+00:50:21.081 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
+00:53:23.481 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:53:23.483 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:53:23.487 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:53:23.489 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:53:23.491 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:53:23.494 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+00:53:23.753 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:53:23.879 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:53:24.328 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:53:24.343 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:53:24.374 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:53:24.469 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+00:53:24.471 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+00:53:24.477 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+00:53:24.492 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+00:53:24.494 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+00:53:24.499 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

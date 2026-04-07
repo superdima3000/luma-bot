@@ -31,6 +31,7 @@ public class ItemCallbackHandler extends AbstractCallbackHandler {
         String sourceType = parts[2];
         Long sourceId = Long.parseLong(parts[3]);
         Long chatId = callbackQuery.getMessage().getChatId();
+        Long userId = callbackQuery.getFrom().getId();
         Integer messageId = callbackQuery.getMessage().getMessageId();
 
         try {
@@ -40,7 +41,10 @@ public class ItemCallbackHandler extends AbstractCallbackHandler {
             log.debug("http://localhost:8082/api/items/" + itemId + "/images");
             String itemInfo = formatItemInfo(item);
 
-            var keyboard = createItemKeyboard(sourceType, sourceId, itemId);
+            senderService.sendDeleteMediaGroup(chatId);
+            addItemClick(itemId, userId);
+
+            var keyboard = createItemKeyboard(sourceType, sourceId, itemId, item.getName());
 
             if (images.isEmpty()) {
                 editMessageTextAndKeyboard(chatId, messageId, itemInfo, keyboard);
@@ -55,6 +59,10 @@ public class ItemCallbackHandler extends AbstractCallbackHandler {
 
     }
 
+    private void addItemClick(Long itemId, Long userId) {
+        productStatsService.incrementClick(itemId, userId);
+    }
+
     private String formatItemInfo(ItemModel item) {
         StringBuilder info = new StringBuilder();
         info.append("<b>").append(item.getName()).append("</b>\n\n");
@@ -67,23 +75,29 @@ public class ItemCallbackHandler extends AbstractCallbackHandler {
             info.append("💰 Цена: ").append(item.getPrice()).append(" руб.\n");
         }
 
-        if (item.getSizes() != null && !item.getSizes().isEmpty()) {
-            StringBuilder sizesBuilder = new StringBuilder();
-            for (var size : item.getSizes()) {
-                if (!sizesBuilder.isEmpty()) {
-                    sizesBuilder.append(", ");
-                }
-                sizesBuilder.append(size.getName());
-            }
-            info.append("\uD83D\uDD20 Размеры: ").append(sizesBuilder).append("\n");
+        if (item.getCategory().getName().equals("Штаны")){
+            info.append("\uD83D\uDD20 Размеры: ").append(sizeRendererUtil.renderSizeForPants(item.getSizes())).append("\n");
+        } else {
+            info.append("\uD83D\uDD20 Размеры: ").append(sizeRendererUtil.renderSize(item.getSizes())).append("\n");
         }
+
 
         return info.toString();
     }
 
-    private InlineKeyboardMarkup createItemKeyboard(String sourceType, Long sourceId, Long itemId) {
+
+    private InlineKeyboardMarkup createItemKeyboard(String sourceType, Long sourceId, Long itemId, String itemName) {
         InlineKeyboardMarkup inlineKeyboardMarkup = new InlineKeyboardMarkup();
         List<List<InlineKeyboardButton>> rows = new ArrayList<>();
+
+        InlineKeyboardButton contactBtn = new InlineKeyboardButton();
+        contactBtn.setText("\uD83D\uDCDE Узнать больше");
+        log.debug(textParserUtil.linkToAdmin(itemName));
+        contactBtn.setUrl(textParserUtil.linkToAdmin(itemName));
+
+        InlineKeyboardButton addToCartBtn = new InlineKeyboardButton();
+        addToCartBtn.setText("\uD83D\uDED2 Добавить в корзину");
+        addToCartBtn.setCallbackData("cart:add:" + itemId);
 
         InlineKeyboardButton backBtn = new InlineKeyboardButton();
         backBtn.setText("◀️ Назад");
@@ -93,6 +107,8 @@ public class ItemCallbackHandler extends AbstractCallbackHandler {
         mainMenu.setText("\uD83C\uDFE0 Главное меню");
         mainMenu.setCallbackData("main_menu:main_menu:"+itemId);
 
+        rows.add(List.of(contactBtn));
+        rows.add(List.of(addToCartBtn));
         rows.add(List.of(backBtn));
         rows.add(List.of(mainMenu));
         inlineKeyboardMarkup.setKeyboard(rows);

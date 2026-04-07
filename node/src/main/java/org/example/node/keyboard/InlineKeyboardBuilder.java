@@ -11,12 +11,22 @@ import java.util.function.Function;
 @Component
 public class InlineKeyboardBuilder {
 
-    public <T>InlineKeyboardMarkup buildListKeyboard(
+    public <T> InlineKeyboardMarkup buildListKeyboard(
             List<T> items,
             Function<T, String> textExtractor,
             Function<T, String> dataExtractor,
             int buttonsPerRow,
             String backData) {
+        return buildListKeyboard(items, textExtractor, dataExtractor, buttonsPerRow, backData, true);
+    }
+
+    public <T> InlineKeyboardMarkup buildListKeyboard(
+            List<T> items,
+            Function<T, String> textExtractor,
+            Function<T, String> dataExtractor,
+            int buttonsPerRow,
+            String backData,
+            boolean homeButton) {
 
         var keyboardMarkup = new InlineKeyboardMarkup();
         List<List<InlineKeyboardButton>> keyboard = new ArrayList<>();
@@ -39,11 +49,16 @@ public class InlineKeyboardBuilder {
         if (backData != null) {
             keyboard.add(List.of(createBackButton(backData)));
         }
-        keyboard.add(List.of(crateHomeButton()));
-        
+        if (homeButton) {
+            keyboard.add(List.of(crateHomeButton()));
+        }
+
         keyboardMarkup.setKeyboard(keyboard);
         return keyboardMarkup;
     }
+
+
+
 
     private InlineKeyboardButton createBackButton(String backData) {
         InlineKeyboardButton button = new InlineKeyboardButton();

@@ -5,6 +5,7 @@ import org.example.bot.bot.UpdateController;
 import org.example.bot.service.AnswerConsumer;
 import org.example.http.model.dto.ImageFileDto;
 import org.example.http.model.dto.MediaGroupDto;
+import org.example.imageeditor.dto.MediaGroupMessage;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Service;
 import org.telegram.telegrambots.meta.api.methods.AnswerCallbackQuery;
@@ -73,4 +74,22 @@ public class AnswerConsumerImpl implements AnswerConsumer {
     public void consumeAnswerPhoto(SendPhoto sendPhoto) {
         updateController.setPhotoView(sendPhoto);
     }
+
+    @Override
+    @RabbitListener(queues = SCHEDULED_QUEUE)
+    public void consumeScheduled(SendMessage sendMessage) {updateController.setScheduledView(sendMessage);}
+
+    @Override
+    @RabbitListener(queues = MEDIA_GROUP_FOR_MENU)
+    public void consumeMediaGroupForMenu(MediaGroupMessage sendMediaGroup) {
+        updateController.processMediaGroup(sendMediaGroup);
+    }
+
+    @Override
+    @RabbitListener(queues = DELETE_MEDIA_GROUP)
+    public void consumeDeleteMediaGroup(Long chatId) {
+        updateController.deleteMediaGroup(chatId);
+    }
+
+
 }

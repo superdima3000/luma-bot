@@ -4,18 +4,13 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.commonjpa.entity.AppUser;
-import org.example.commonjpa.entity.dto.BrandDraftCreateDto;
-import org.example.commonjpa.entity.dto.CategoryDraftCreateDto;
-import org.example.commonjpa.entity.dto.ItemDraftCreateDto;
-import org.example.commonjpa.entity.dto.SizeDraftCreateDto;
+import org.example.commonjpa.entity.dto.*;
 import org.example.commonjpa.repository.AppUserRepository;
 import org.example.commonjpa.repository.ImageDraftRepository;
+import org.example.commonjpa.service.ActionDraftService;
 import org.example.commonjpa.service.ItemDraftService;
 import org.example.commonjpa.service.UserService;
-import org.example.http.model.BrandModel;
-import org.example.http.model.CategoryModel;
-import org.example.http.model.ItemModel;
-import org.example.http.model.SizeModel;
+import org.example.http.model.*;
 import org.example.http.model.dto.ImageFileDto;
 import org.example.http.service.ClientService;
 import org.example.node.keyboard.InlineKeyboardBuilder;
@@ -24,7 +19,6 @@ import org.example.node.service.FileService;
 import org.example.node.service.MenuService;
 import org.example.node.service.SenderService;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.telegram.telegrambots.meta.api.objects.PhotoSize;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
@@ -49,6 +43,7 @@ public class AdminServiceImpl implements AdminService {
     private final MenuService menuService;
     private final UserService userService;
     private final ImageDraftRepository imageDraftRepository;
+    private final ActionDraftService actionDraftService;
 
 
     @Override
@@ -238,7 +233,7 @@ public class AdminServiceImpl implements AdminService {
                 finalizeAddItem(chatId, userId, messageId);
             });
         } else {
-            fileService.downloadSinglePhoto(largestPhoto, false, null, null);
+            fileService.downloadSinglePhoto(largestPhoto, false, false, null, null);
 
             var persistedAppUser = appUserRepository.findByUserId(userId);
             var sessionId = persistedAppUser.getSessionId();
@@ -283,6 +278,7 @@ public class AdminServiceImpl implements AdminService {
 
     @Override
     public void editItem(Long chatId, Integer messageId, Long userId) {
+        System.out.println(userId);
         AppUser persistedAppUser = userService.changeState(userId, WAITING_FOR_ITEM_NAME_SEARCH);
         senderService.sendAnswer(chatId, "Введите название вещи: ");
     }
@@ -490,7 +486,7 @@ public class AdminServiceImpl implements AdminService {
                 .max(Comparator.comparing(PhotoSize::getFileSize))
                 .orElse(photos.getLast());
 
-        fileService.downloadSinglePhoto(largestPhoto, true, chatId, userId);
+        fileService.downloadSinglePhoto(largestPhoto, true, false, chatId, userId);
     }
 
     @Override
@@ -511,6 +507,208 @@ public class AdminServiceImpl implements AdminService {
 
         var draft = itemDraftService.getItemDraft(sessionId);
         menuService.chooseMainImageMenu(chatId, draft);
+    }
+
+    @Override
+    public void addAction(Long chatId, Integer messageId, Long userId) {
+        AppUser persistedAppUser = userService.changeState(userId, WAITING_FOR_ACTION_NAME);
+        var sessionId = ThreadLocalRandom.current().nextLong(1_000_000, 9_999_999_999L);
+        while (appUserRepository.existsBySessionId(sessionId)) {
+            sessionId = ThreadLocalRandom.current().nextLong(1_000_000, 9_999_999_999L);
+        }
+
+        persistedAppUser.setSessionId(sessionId);
+        appUserRepository.save(persistedAppUser);
+        senderService.sendAnswer(chatId, "Введите название акции: ");
+    }
+
+    @Override
+    public void addActionName(Long chatId, Integer messageId, Long userId, String text) {
+        if (text == null){
+            senderService.sendAnswer(chatId, "Введите название акции: ");
+            return;
+        }
+
+        AppUser persistedAppUser = userService.changeState(userId, WAITING_FOR_ACTION_DESCRIPTION);
+        var sessionId = persistedAppUser.getSessionId();
+        var draft = ActionDraftCreateDto.builder()
+                .name(text)
+                .sessionId(sessionId)
+                .build();
+
+        actionDraftService.createActionDraft(draft);
+        appUserRepository.save(persistedAppUser);
+
+        senderService.sendAnswer(chatId, "Введите описание акции: ");
+    }
+
+    @Override
+    public void addActionDescription(Long chatId, Integer messageId, Long userId, String text) {
+        var persistedAppUser = userService.changeState(userId, WAITING_FOR_ACTION_IMAGE);
+        var sessionId = persistedAppUser.getSessionId();
+        var draft = actionDraftService.getActionDraft(sessionId);
+        draft.setText(text);
+
+        actionDraftService.updateActionDraft(draft.getId(), draft);
+        appUserRepository.save(persistedAppUser);
+
+        menuService.showAddActionImageMenu(chatId);
+
+    }
+
+    @Override
+    public void addActionImage(Long chatId, Integer messageId, Long userId, List<PhotoSize> photos) {
+        PhotoSize largestPhoto = photos.stream()
+                .max(Comparator.comparing(PhotoSize::getFileSize))
+                .orElse(photos.getLast());
+        fileService.downloadSinglePhoto(largestPhoto, false, false, null, null);
+
+        var persistedAppUser = appUserRepository.findByUserId(userId);
+        var sessionId = persistedAppUser.getSessionId();
+        var draft = actionDraftService.getActionDraft(sessionId);
+
+
+        String fileName = "images/img_" + largestPhoto.getFileId() + ".jpg";
+        draft.setImage(fileName);
+        actionDraftService.updateActionDraft(draft.getId(), draft);
+
+        senderService.sendAnswer(chatId, "Фото загружено!");
+        finalizeAddAction(chatId, userId, messageId);
+    }
+
+    @Override
+    public void removeAction(Long chatId, Integer messageId, Long actionId) {
+        try {
+            var action = clientService.getObject("http://localhost:8082/api/actions/" + actionId, ActionModel.class);
+            var text = "Удалить акцию " + action.getName() + "?";
+            menuService.createActionDeleteKeyboard(chatId, actionId, text);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void removeActionProceed(Long chatId, Integer messageId, Long actionId) {
+        clientService.sendDeleteRequest("http://localhost:8082/api/actions/" + actionId);
+        senderService.sendAnswer(chatId, "Акция успешно удалена!");
+        menuService.showActionsMenu(chatId, messageId);
+    }
+
+    @Override
+    public void editAction(Long chatId, Integer messageId, Long userId, Long actionId) {
+        AppUser persistedAppUser = appUserRepository.findByUserId(userId);
+        var sessionId = ThreadLocalRandom.current().nextLong(1_000_000, 9_999_999_999L);
+        while (appUserRepository.existsBySessionId(sessionId)) {
+            sessionId = ThreadLocalRandom.current().nextLong(1_000_000, 9_999_999_999L);
+        }
+
+        persistedAppUser.setSessionId(sessionId);
+        appUserRepository.save(persistedAppUser);
+        try {
+            var action = clientService.getObject("http://localhost:8082/api/actions/" + actionId, ActionModel.class);
+            var draft = actionDraftService.mapFromModel(action);
+
+            draft.setSessionId(sessionId);
+            draft.setActionId(actionId);
+            var newId = actionDraftService.createActionDraft(draft).getId();
+            draft.setId(newId);
+
+            menuService.showActionEditMenu(chatId, draft);
+
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @Override
+    public void editActionName(Long chatId, Integer messageId, Long userId, String text) {
+        if (text == null){
+            senderService.sendAnswer(chatId, "Введите название акции: ");
+            return;
+        }
+
+        AppUser persistedAppUser = userService.changeState(userId, ACTIVE);
+        var sessionId = persistedAppUser.getSessionId();
+        var draft = actionDraftService.getActionDraft(sessionId);
+
+        draft.setName(text);
+        actionDraftService.updateActionDraft(draft.getId(), draft);
+
+        menuService.showActionEditMenu(chatId, draft);
+    }
+
+    @Override
+    public void editActionText(Long chatId, Integer messageId, Long userId, String text) {
+        if (text == null){
+            senderService.sendAnswer(chatId, "Введите название акции: ");
+            return;
+        }
+
+        AppUser persistedAppUser = userService.changeState(userId, ACTIVE);
+        var sessionId = persistedAppUser.getSessionId();
+        var draft = actionDraftService.getActionDraft(sessionId);
+
+        draft.setText(text);
+        actionDraftService.updateActionDraft(draft.getId(), draft);
+
+        menuService.showActionEditMenu(chatId, draft);
+    }
+
+    @Override
+    public void editActionImage(Long chatId, Integer messageId, Long userId, List<PhotoSize> photos) {
+        PhotoSize largestPhoto = photos.stream()
+                .max(Comparator.comparing(PhotoSize::getFileSize))
+                .orElse(photos.getLast());
+        fileService.downloadSinglePhoto(largestPhoto, false, true, userId, chatId);
+
+
+    }
+
+    @Override
+    public void editActionImageProceed(Long chatId, Long userId, ImageFileDto dto) {
+        var persistedAppUser = appUserRepository.findByUserId(userId);
+        var sessionId = persistedAppUser.getSessionId();
+        var draft = actionDraftService.getActionDraft(sessionId);
+
+        String fileName = dto.getFilePath();
+        draft.setImage(fileName);
+        actionDraftService.updateActionDraft(draft.getId(), draft);
+
+        senderService.sendAnswer(chatId, "Фото загружено!");
+        menuService.showActionEditMenu(chatId, draft);
+    }
+
+    @Override
+    public void finalizeEditAction(Long chatId, Integer messageId, Long userId) {
+        var persistedAppUser = appUserRepository.findByUserId(userId);
+        var sessionId = persistedAppUser.getSessionId();
+
+        var draft = actionDraftService.getActionDraft(sessionId);
+        var originalId = draft.getActionId();
+        var action = clientService.putObject("http://localhost:8082/api/actions/" + originalId, draft, ActionModel.class);
+
+        actionDraftService.deleteActionDraft(sessionId);
+        persistedAppUser.setState(ACTIVE);
+        appUserRepository.save(persistedAppUser);
+        senderService.sendAnswer(chatId, "Акция изменена!");
+
+        menuService.showActionsMenu(chatId, messageId);
+    }
+
+    @Override
+    public void finalizeAddAction(Long chatId, Long userId, Integer messageId) {
+        var persistedAppUser = appUserRepository.findByUserId(userId);
+        var sessionId = persistedAppUser.getSessionId();
+
+        var draft = actionDraftService.getActionDraft(sessionId);
+        var action = clientService.postObject("http://localhost:8082/api/actions", draft, ActionModel.class);
+
+        actionDraftService.deleteActionDraft(sessionId);
+        persistedAppUser.setState(ACTIVE);
+        appUserRepository.save(persistedAppUser);
+
+        menuService.showActionsMenu(chatId, messageId);
     }
 
     @Override

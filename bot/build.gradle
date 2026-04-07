@@ -10,4 +10,5 @@ dependencies {
     implementation(project(":common-rabbitmq"))
     implementation 'org.springframework.boot:spring-boot-starter-amqp'
     implementation(project(":http"))
+    implementation(project(":image-editor"))
 }
