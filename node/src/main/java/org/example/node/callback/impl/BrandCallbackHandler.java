@@ -22,18 +22,14 @@ public class BrandCallbackHandler extends AbstractCallbackHandler {
         Long chatId = callbackQuery.getMessage().getChatId();
         Integer messageId = callbackQuery.getMessage().getMessageId();
 
-        showItemsForBrand(chatId, messageId, brandId, callbackQuery);
+        showItemsForBrand(chatId, messageId, brandId);
     }
 
-    public void showItemsForBrand(Long chatId, Integer messageId, Long brandId, CallbackQuery callbackQuery) {
+    public void showItemsForBrand(Long chatId, Integer messageId, Long brandId) {
         try {
             var items = clientService.getList("http://localhost:8082/api/items?quantity=1&brand=" + brandId, ItemModel.class);
-            generateNewKeyboard(items,
-                    callbackQuery.getId(),
-                    chatId,
-                    messageId,
-                    "Товары бренда:",
-                    "brand:" + brandId);
+            menuService.showItemsList(items, chatId, messageId, 0, "brand", ""+brandId);
+            senderService.deleteMessage(chatId, messageId);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

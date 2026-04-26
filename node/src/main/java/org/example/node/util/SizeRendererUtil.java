@@ -24,14 +24,21 @@ public class SizeRendererUtil {
         if (sizes != null && !sizes.isEmpty()) {
             List<String> sortedSizes = sizes.stream()
                     .map(SizeModel::getName)
-                    .sorted(Comparator.comparingInt(name -> {
+                    .sorted(Comparator.comparingInt((String name) -> {
                         int idx = SIZE_ORDER.indexOf(name.toUpperCase());
                         return idx == -1 ? Integer.MAX_VALUE : idx;
+                    }).thenComparingDouble(name -> {
+                        int idx = SIZE_ORDER.indexOf(name.toUpperCase());
+                        if (idx != -1) return 0.0; // уже отсортировано по индексу
+                        try {
+                            return Double.parseDouble(name);
+                        } catch (NumberFormatException e) {
+                            return Double.MAX_VALUE;
+                        }
                     }))
                     .toList();
 
-            String sizesStr = String.join(", ", sortedSizes);
-            return sizesStr;
+            return String.join(", ", sortedSizes);
         }
         return "нет размеров";
     }

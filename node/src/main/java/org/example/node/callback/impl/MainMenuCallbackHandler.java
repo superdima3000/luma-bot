@@ -46,13 +46,16 @@ public class MainMenuCallbackHandler extends AbstractCallbackHandler {
                 menuService.showCategoriesList(chatId, messageId);
             }
             case "stock" -> {
-                menuService.showItemsList(chatId, messageId);
+                menuService.showItemsList(chatId, messageId, 0, "stock", "0");
             }
             case "actions" -> {
                 menuService.showActionsList(chatId, messageId);
             }
             case "cart" -> {
                 menuService.showCart(chatId, messageId, userId);
+            }
+            case "sizes" -> {
+                menuService.showSizes(chatId, messageId);
             }
 
 

@@ -12,6 +12,7 @@ import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKe
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Component
 @Slf4j
@@ -29,7 +30,7 @@ public class ItemCallbackHandler extends AbstractCallbackHandler {
         String[] parts = data.split(":");
         Long itemId = Long.parseLong(parts[1]);
         String sourceType = parts[2];
-        Long sourceId = Long.parseLong(parts[3]);
+        String sourceId = parts[3];
         Long chatId = callbackQuery.getMessage().getChatId();
         Long userId = callbackQuery.getFrom().getId();
         Integer messageId = callbackQuery.getMessage().getMessageId();
@@ -86,7 +87,7 @@ public class ItemCallbackHandler extends AbstractCallbackHandler {
     }
 
 
-    private InlineKeyboardMarkup createItemKeyboard(String sourceType, Long sourceId, Long itemId, String itemName) {
+    private InlineKeyboardMarkup createItemKeyboard(String sourceType, String sourceId, Long itemId, String itemName) {
         InlineKeyboardMarkup inlineKeyboardMarkup = new InlineKeyboardMarkup();
         List<List<InlineKeyboardButton>> rows = new ArrayList<>();
 

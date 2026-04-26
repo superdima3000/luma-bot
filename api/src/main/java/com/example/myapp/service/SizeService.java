@@ -13,4 +13,6 @@ public interface SizeService {
     SizeDto updateSize(Long id, SizeCreateDto sizeDto);
     void deleteSize(Long id);
     void deleteAllByItemId(Long itemId);
+
+    List<SizeDto> getAllSizesUnique();
 }

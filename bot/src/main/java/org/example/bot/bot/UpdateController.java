@@ -207,6 +207,21 @@ public class UpdateController {
 
     public void processMediaGroup(MediaGroupMessage message) {
         List<InputMedia> mediaList = new ArrayList<>();
+        var itemsCount = message.getItems().size();
+
+        if (itemsCount == 1) {
+            MediaGroupMessage.MediaItem item = message.getItems().get(0);
+
+            SendPhoto sendPhoto = new SendPhoto();
+            sendPhoto.setChatId(message.getChatId().toString());
+
+            // В SendPhoto стрим оборачивается в InputFile
+            sendPhoto.setPhoto(new InputFile(new ByteArrayInputStream(item.getImageData()), item.getCaption() + ".png"));
+            sendPhoto.setReplyMarkup(message.getKeyboard());
+            sendPhoto.setCaption("Выберите вещь: ");
+            lumaBot.sendPhoto(sendPhoto);
+            return;
+        }
 
         for (int i = 0; i < message.getItems().size(); i++) {
             MediaGroupMessage.MediaItem item = message.getItems().get(i);
@@ -214,7 +229,6 @@ public class UpdateController {
             InputMediaPhoto photo = new InputMediaPhoto();
             photo.setMedia(new ByteArrayInputStream(item.getImageData()),
                     item.getCaption() + ".png");
-            photo.setCaption(i == 0 ? item.getCaption() : ""); // caption только у первого
             mediaList.add(photo);
         }
 

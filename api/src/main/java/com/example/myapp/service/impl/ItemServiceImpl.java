@@ -22,10 +22,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -58,8 +55,10 @@ public class ItemServiceImpl implements ItemService {
     public List<ItemDto> getItemsByCriteria(ItemSearchCriteria criteria, Pageable pageable){
         Specification<Item> spec = createSpec(criteria);
 
-        return itemRepository.findAll(spec, pageable)
-                .stream().map(itemMapper::toDto).toList();
+        //TODO сортировка
+        var items = itemRepository.findAll(spec, pageable)
+                .stream().map(itemMapper::toDto).collect(Collectors.toCollection(ArrayList::new));
+        return items;
     }
 
     @Override

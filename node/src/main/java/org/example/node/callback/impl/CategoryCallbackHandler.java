@@ -20,18 +20,14 @@ public class CategoryCallbackHandler extends AbstractCallbackHandler {
         Long chatId = callbackQuery.getMessage().getChatId();
         Integer messageId = callbackQuery.getMessage().getMessageId();
 
-        showItemsForCategories(chatId, messageId, categoryId, callbackQuery);
+        showItemsForCategories(chatId, messageId, categoryId);
     }
 
-    public void showItemsForCategories(Long chatId, Integer messageId, Long categoryId, CallbackQuery callbackQuery){
+    public void showItemsForCategories(Long chatId, Integer messageId, Long categoryId){
         try {
             var items = clientService.getList("http://localhost:8082/api/items?quantity=1&category=" + categoryId, ItemModel.class);
-            generateNewKeyboard(items,
-                    callbackQuery.getId(),
-                    chatId,
-                    messageId,
-                    "Товары категории:",
-                    "category:" + categoryId);
+            menuService.showItemsList(items, chatId, messageId, 0, "category", ""+categoryId);
+            senderService.deleteMessage(chatId, messageId);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

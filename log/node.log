@@ -1,236 +1,342 @@
-00:06:08.690 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:06:08.692 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
-00:06:08.755 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
-00:06:08.772 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
-00:06:08.825 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20A18%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
-00:06:08.827 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-00:06:15.418 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-00:06:22.860 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:06:22.860 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
-00:06:22.860 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
-00:06:22.927 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:06:48.747 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:06:48.748 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
-00:06:48.843 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
-00:06:48.890 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
-00:06:48.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20A18%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
-00:06:48.967 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-00:06:55.585 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-00:11:47.627 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:11:47.627 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
-00:11:47.627 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
-00:11:47.649 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:17:13.666 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:17:13.667 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:24:stock:0
-00:17:13.711 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/24
-00:17:13.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/24/images
-00:17:13.752 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20Active%20Jacket%20J140%20Brown%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
-00:17:13.752 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-7] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-00:17:49.746 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-7] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-00:41:37.925 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:41:37.928 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:41:37.931 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:41:37.933 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:41:37.935 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:41:37.937 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:41:38.248 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:41:38.264 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:41:38.326 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:41:38.326 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:41:38.419 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:41:38.902 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-8] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:41:38.904 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-00:41:38.915 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-00:41:38.944 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-00:41:38.953 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-00:41:38.957 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-00:41:49.980 [main] INFO  org.example.node.NodeApplication - Starting NodeApplication using Java 23 with PID 21600 (D:\jprojects\myApp\node\build\classes\java\main started by d in D:\jprojects\myApp)
-00:41:49.982 [main] DEBUG org.example.node.NodeApplication - Running with Spring Boot v3.5.3, Spring v6.2.8
-00:41:49.984 [main] INFO  org.example.node.NodeApplication - No active profile set, falling back to 1 default profile: "default"
-00:41:50.742 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-00:41:50.865 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 109 ms. Found 7 JPA repository interfaces.
-00:41:51.747 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8085 (http)
-00:41:51.772 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-00:41:51.773 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
-00:41:51.837 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-00:41:51.838 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1779 ms
-00:41:52.057 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-00:41:52.134 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.18.Final
-00:41:52.178 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-00:41:52.578 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-00:41:52.625 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-00:41:52.818 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@6e794f53
-00:41:52.822 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-00:41:52.933 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+11:59:40.131 [main] INFO  org.example.node.NodeApplication - Starting NodeApplication using Java 23 with PID 18188 (D:\jprojects\myApp\node\build\classes\java\main started by d in D:\jprojects\myApp)
+11:59:40.136 [main] DEBUG org.example.node.NodeApplication - Running with Spring Boot v3.5.3, Spring v6.2.8
+11:59:40.137 [main] INFO  org.example.node.NodeApplication - No active profile set, falling back to 1 default profile: "default"
+11:59:40.737 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+11:59:40.791 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 44 ms. Found 7 JPA repository interfaces.
+11:59:41.403 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8085 (http)
+11:59:41.416 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+11:59:41.417 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+11:59:41.470 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+11:59:41.470 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1256 ms
+11:59:41.610 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+11:59:41.674 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.18.Final
+11:59:41.717 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+11:59:42.029 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+11:59:42.054 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+11:59:43.171 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 0, SQLState: 28P01
+11:59:43.172 [main] ERROR o.h.e.jdbc.spi.SqlExceptionHelper - �����: ������������ "superdima3000" �� ������ �������� ����������� (�� ������)
+11:59:43.173 [main] WARN  o.h.e.j.e.i.JdbcEnvironmentInitiator - HHH000342: Could not obtain connection to query metadata
+org.hibernate.exception.GenericJDBCException: unable to obtain isolated JDBC connection [�����: ������������ "superdima3000" �� ������ �������� ����������� (�� ������)] [n/a]
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:63)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:116)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:336)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:129)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:81)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:130)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:263)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:238)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:45)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:226)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:194)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:171)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1442)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1513)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at org.example.node.NodeApplication.main(NodeApplication.java:17)
+Caused by: org.postgresql.util.PSQLException: �����: ������������ "superdima3000" �� ������ �������� ����������� (�� ������)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.doAuthentication(ConnectionFactoryImpl.java:777)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:234)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:289)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:57)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:277)
+	at org.postgresql.Driver.makeConnection(Driver.java:448)
+	at org.postgresql.Driver.connect(Driver.java:298)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:139)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:368)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:205)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:483)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:571)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:101)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:126)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:483)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:61)
+	... 35 common frames omitted
+11:59:43.178 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+11:59:43.179 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+11:59:43.182 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+11:59:43.188 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+11:59:43.201 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1826)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at org.example.node.NodeApplication.main(NodeApplication.java:17)
+Caused by: org.hibernate.service.spi.ServiceException: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:276)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:238)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:45)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:226)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:194)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:171)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1442)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1513)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:66)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:419)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:400)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822)
+	... 15 common frames omitted
+Caused by: org.hibernate.HibernateException: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.determineDialect(DialectFactoryImpl.java:191)
+	at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.buildDialect(DialectFactoryImpl.java:87)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentWithDefaults(JdbcEnvironmentInitiator.java:186)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:408)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:129)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:81)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:130)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:263)
+	... 30 common frames omitted
+11:59:57.430 [main] INFO  org.example.node.NodeApplication - Starting NodeApplication using Java 23 with PID 17756 (D:\jprojects\myApp\node\build\classes\java\main started by d in D:\jprojects\myApp)
+11:59:57.431 [main] DEBUG org.example.node.NodeApplication - Running with Spring Boot v3.5.3, Spring v6.2.8
+11:59:57.432 [main] INFO  org.example.node.NodeApplication - No active profile set, falling back to 1 default profile: "default"
+11:59:57.966 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+11:59:58.050 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 73 ms. Found 7 JPA repository interfaces.
+11:59:58.632 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8085 (http)
+11:59:58.641 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+11:59:58.642 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
+11:59:58.680 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+11:59:58.680 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1186 ms
+11:59:58.792 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+11:59:58.828 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.18.Final
+11:59:58.863 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+11:59:59.129 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+11:59:59.154 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+11:59:59.279 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2c9cafa5
+11:59:59.281 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+11:59:59.351 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
-	Database version: 18.0
+	Database version: 15.17
 	Autocommit mode: undefined/unknown
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-00:41:54.433 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-00:41:54.539 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Warning Code: 0, SQLState: 00000
-00:41:54.539 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - constraint "ukswy9w4hyxjdyfhtj419kujatr" of relation "product_stats" does not exist, skipping
-00:41:54.903 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-00:41:55.756 [main] INFO  o.e.n.c.CallbackQueryDispatcher - Registered 8 callback handlers
-00:41:55.816 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-00:41:55.871 [main] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-00:41:57.129 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8085 (http) with context path '/'
-00:41:57.155 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-00:41:57.571 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Created new connection: rabbitConnectionFactory#7a57c5d9:0/SimpleConnection@3687f6b6 [delegate=amqp://superdima3000@127.0.0.1:5672/, localPort=15408]
-00:41:57.901 [main] INFO  org.example.node.NodeApplication - Started NodeApplication in 8.583 seconds (process running for 9.515)
-00:42:02.498 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:42:02.498 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:24:stock:0
-00:42:02.498 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:24:stock:0
-00:42:02.897 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:42:36.869 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:42:36.869 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
-00:42:36.908 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
-00:42:36.927 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
-00:42:36.945 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20A18%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
-00:42:36.946 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-00:42:44.934 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-00:44:04.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:44:04.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
-00:44:04.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
-00:44:04.170 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:45:01.687 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:45:01.688 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:26:stock:0
-00:45:01.770 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26
-00:45:01.811 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/26/images
-00:45:01.844 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20A18%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
-00:45:01.845 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-00:45:10.374 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-00:45:46.950 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
-00:45:46.950 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
-00:45:48.281 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
-00:45:48.281 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
-00:45:48.326 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:45:50.076 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:45:50.076 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
-00:45:50.077 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:46:14.871 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:46:14.871 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
-00:46:14.872 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 853114124
-00:46:14.877 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:46:51.401 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:46:51.402 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:26:stock:0
-00:46:51.402 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:26:stock:0
-00:46:51.422 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:46:54.442 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:46:54.442 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
-00:46:54.442 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:47:54.535 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:47:54.539 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:47:54.542 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:47:54.544 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:47:54.547 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:47:54.550 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:47:54.568 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:47:54.615 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:47:54.928 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:47:55.240 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:47:55.287 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:47:55.287 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:47:55.289 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-00:47:55.291 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-00:47:55.331 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-00:47:55.335 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-00:47:55.339 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-00:48:02.796 [main] INFO  org.example.node.NodeApplication - Starting NodeApplication using Java 23 with PID 14384 (D:\jprojects\myApp\node\build\classes\java\main started by d in D:\jprojects\myApp)
-00:48:02.798 [main] DEBUG org.example.node.NodeApplication - Running with Spring Boot v3.5.3, Spring v6.2.8
-00:48:02.799 [main] INFO  org.example.node.NodeApplication - No active profile set, falling back to 1 default profile: "default"
-00:48:03.443 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-00:48:03.506 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 52 ms. Found 7 JPA repository interfaces.
-00:48:04.272 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8085 (http)
-00:48:04.289 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
-00:48:04.289 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.42]
-00:48:04.342 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-00:48:04.342 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1473 ms
-00:48:04.494 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-00:48:04.568 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.18.Final
-00:48:04.604 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-00:48:04.962 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-00:48:05.001 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-00:48:05.165 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2bfa17b0
-00:48:05.166 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-00:48:05.256 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
-	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
-	Database driver: undefined/unknown
-	Database version: 18.0
-	Autocommit mode: undefined/unknown
-	Isolation level: undefined/unknown
-	Minimum pool size: undefined/unknown
-	Maximum pool size: undefined/unknown
-00:48:06.487 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-00:48:06.567 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - SQL Warning Code: 0, SQLState: 00000
-00:48:06.567 [main] WARN  o.h.e.jdbc.spi.SqlExceptionHelper - constraint "ukswy9w4hyxjdyfhtj419kujatr" of relation "product_stats" does not exist, skipping
-00:48:06.884 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-00:48:07.617 [main] INFO  o.e.n.c.CallbackQueryDispatcher - Registered 8 callback handlers
-00:48:07.693 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-00:48:07.771 [main] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
-00:48:08.162 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8085 (http) with context path '/'
-00:48:08.166 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
-00:48:08.222 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Created new connection: rabbitConnectionFactory#4c5c0306:0/SimpleConnection@996293a [delegate=amqp://superdima3000@127.0.0.1:5672/, localPort=28992]
-00:48:08.314 [main] INFO  org.example.node.NodeApplication - Started NodeApplication in 6.035 seconds (process running for 6.82)
-00:48:08.511 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:48:08.513 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: item:25:stock:0
-00:48:08.625 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/25
-00:48:08.638 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - http://localhost:8082/api/items/25/images
-00:48:08.839 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - https://t.me/luma_sup?text=%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%B9%20%D0%BD%D0%BE%D1%87%D0%B8%21%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Carhartt%20Shamrook%20Hoodie%2C%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%20_
-00:48:08.840 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.ItemCallbackHandler - Adding image to keyboard
-00:48:24.763 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:48:41.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:48:41.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
-00:48:41.730 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
-00:48:41.801 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
-00:48:57.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:48:57.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:items:25:stock:0
-00:48:57.141 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:items:25:stock:0
-00:48:57.219 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:49:21.575 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:49:21.575 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
-00:49:21.576 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 853114124
-00:49:21.581 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:49:25.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:49:25.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:brands
-00:49:25.729 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showBrandsList
-00:49:25.799 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:49:28.110 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:49:28.110 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: brands:26
-00:49:28.140 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:49:31.016 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:49:31.016 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: back:brand:26
-00:49:31.017 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Received data: back:brand:26
-00:49:31.017 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.BackCallbackHandler - Showing brands list
-00:49:31.017 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showBrandsList
-00:49:31.025 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:49:32.721 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:49:32.721 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
-00:49:32.722 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 853114124
-00:49:32.732 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:49:33.824 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:49:33.824 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
-00:49:33.824 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList
-00:50:21.073 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
-00:50:21.073 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
-00:50:21.073 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 853114124
-00:50:21.081 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 853114124
-00:53:23.481 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:53:23.483 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:53:23.487 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:53:23.489 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:53:23.491 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:53:23.494 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
-00:53:23.753 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:53:23.879 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:53:24.328 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:53:24.343 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:53:24.374 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:53:24.469 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
-00:53:24.471 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-00:53:24.477 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-00:53:24.492 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-00:53:24.494 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-00:53:24.499 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+12:00:00.348 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+12:00:00.405 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+12:00:01.046 [main] INFO  o.e.n.c.CallbackQueryDispatcher - Registered 10 callback handlers
+12:00:01.085 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+12:00:01.123 [main] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+12:00:01.447 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8085 (http) with context path '/'
+12:00:01.449 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Attempting to connect to: [localhost:5672]
+12:00:01.505 [main] INFO  o.s.a.r.c.CachingConnectionFactory - Created new connection: rabbitConnectionFactory#47cf65f1:0/SimpleConnection@1f832df0 [delegate=amqp://superdima3000@127.0.0.1:5672/, localPort=59277]
+12:00:01.563 [main] INFO  org.example.node.NodeApplication - Started NodeApplication in 4.586 seconds (process running for 5.247)
+12:01:38.401 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:01:38.402 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:01:38.416 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:01:38.560 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:01:51.797 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:01:51.797 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+12:01:52.184 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:01:52.184 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:02:05.680 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:02:05.680 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:02:05.680 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:02:05.686 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:02:08.597 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:02:08.597 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+12:02:08.632 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:02:08.633 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:02:18.485 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:02:18.486 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: page:1:stock:0
+12:02:18.531 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 1
+12:02:18.532 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 10
+12:02:22.317 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:02:22.318 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: page:0:stock:0
+12:02:22.354 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:02:22.355 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:02:31.403 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:02:31.403 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: page:1:stock:0
+12:02:31.514 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 1
+12:02:31.514 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 10
+12:02:34.847 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:02:34.847 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: page:0:stock:0
+12:02:34.884 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:02:34.884 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:07:36.374 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:07:36.374 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:07:36.375 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:07:36.382 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:07:40.465 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:07:40.465 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+12:07:40.727 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:07:40.727 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:07:51.737 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:07:51.737 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:07:51.738 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:07:51.788 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:07:55.078 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:07:55.078 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+12:07:55.116 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:07:55.116 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:08:29.411 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:08:29.411 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:08:29.412 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:08:29.416 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:08:36.268 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:08:36.268 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:sizes
+12:08:36.286 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:08:57.050 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:08:57.050 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:08:57.051 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:08:57.058 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:09.410 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:09.410 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+12:26:09.535 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:26:09.535 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:26:17.570 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:17.570 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:26:17.570 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:26:17.576 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:19.671 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:19.671 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:sizes
+12:26:19.680 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:21.271 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:21.271 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: size:S
+12:26:21.296 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:26:21.296 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:26:28.035 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:28.035 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:26:28.035 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:26:28.040 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:29.912 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:29.912 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:sizes
+12:26:29.924 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:31.585 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:31.585 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: size:M
+12:26:31.605 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:26:31.605 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:26:36.797 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:36.797 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:26:36.797 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:26:36.803 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:38.867 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:38.867 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:sizes
+12:26:38.879 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:41.520 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:41.520 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: size:Xxl
+12:26:41.540 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:26:41.540 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:26:46.400 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:46.401 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:26:46.401 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:26:46.407 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:48.482 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:48.485 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:sizes
+12:26:48.497 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:50.319 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:50.319 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: size:32/34
+12:26:50.341 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:26:50.341 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:26:54.157 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:54.157 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:26:54.157 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:26:54.163 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:26:56.508 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:26:56.508 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:stock
+12:26:56.552 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, page: 0
+12:26:56.552 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - showItemsList, counter: 1
+12:27:12.879 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:27:12.879 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:27:12.879 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:27:12.885 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:27:16.941 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:27:16.941 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:actions
+12:27:16.958 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:27:18.733 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:27:18.733 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: main_menu:main_menu
+12:27:18.733 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.impl.MainMenuCallbackHandler - User ID: 680854749
+12:27:18.738 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:27:31.939 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:27:31.939 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:admin_menu
+12:27:31.939 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:27:41.477 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:27:41.477 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit
+12:27:47.175 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
+12:27:47.175 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
+12:27:47.209 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:27:49.472 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:27:49.472 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:item:13
+12:28:07.809 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:28:07.810 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_images:30
+12:28:07.832 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - received image list: [ImageModel(id=null, image=images/img_AgACAgIAAxkBAAIlW2nessE6pow_xH_hrKoc1zf_3inDAAKCFGsbe7v4SsqBP4VhAgG0AQADAgADdwADOwQ.jpg, isMain=null)]
+12:28:15.249 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:28:15.249 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_images_delete:30
+12:28:17.810 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:28:17.810 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:delete_image:30:60
+12:28:17.856 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.MenuServiceImpl - received image list: []
+12:28:17.856 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:28:26.372 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:28:26.372 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_images_ready:30
+12:28:44.643 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming text message update
+12:28:44.644 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] DEBUG o.e.n.service.impl.MainServiceImpl - processTextMessage
+12:28:44.675 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:28:47.464 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:28:47.465 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:admin_menu
+12:28:47.466 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:28:50.057 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:28:50.057 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_list
+12:28:50.105 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:28:51.639 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:28:51.639 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:item:13
+12:29:18.564 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.s.impl.ConsumerServiceImpl - NODE: Consuming callback queue update
+12:29:18.564 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.c.CallbackQueryDispatcher - Received callback query: admin_menu:edit_save:31
+12:29:18.578 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.AdminServiceImpl - originalId: 13
+12:29:18.812 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-1] DEBUG o.e.n.service.impl.SenderServiceImpl - sending answer to chat 680854749
+12:52:03.299 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+12:52:03.301 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+12:52:03.302 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+12:52:03.304 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+12:52:03.306 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+12:52:03.307 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Waiting for workers to finish.
+12:52:03.345 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+12:52:03.454 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#4-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+12:52:03.500 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#1-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+12:52:03.669 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#2-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+12:52:04.136 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#3-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+12:52:04.152 [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#5-2] INFO  o.s.a.r.l.SimpleMessageListenerContainer - Successfully waited for workers to finish.
+12:52:04.154 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+12:52:04.165 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+12:52:04.184 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+12:52:04.186 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+12:52:04.192 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

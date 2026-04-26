@@ -66,4 +66,6 @@ public interface AdminService {
     void editActionImageProceed(Long chatId, Long userId, ImageFileDto dto);
 
     void finalizeEditAction(Long chatId, Integer messageId, Long userId);
+
+    void deleteItem(Long chatId, Integer messageId, Long userId, long itemId);
 }

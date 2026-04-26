@@ -27,7 +27,7 @@ public class CartCallbackHandler extends AbstractCallbackHandler {
         switch (destination) {
             case "add" -> {
                 Long productId = Long.parseLong(parts[2]);
-                addToCart(chatId, messageId, userId, productId);
+                addToCart(chatId, messageId, userId, productId, true);
                 answerCallbackQuery(callbackQuery.getId());
             }
             case "add_item" -> {
@@ -77,14 +77,14 @@ public class CartCallbackHandler extends AbstractCallbackHandler {
         cartService.create(cartItem);
     }
 
-    private void addToCart(Long chatId, Integer messageId, Long userId, Long productId) {
+    private void addToCart(Long chatId, Integer messageId, Long userId, Long productId, Boolean toCart) {
         try {
             var product = clientService.getObject("http://localhost:8082/api/items/" + productId, ItemModel.class);
             var sizes = product.getSizes();
             var category = product.getCategory().getName();
             var name = product.getName();
+            menuService.showAddToCartMenu(chatId, messageId, userId, name, sizeRendererUtil.render(sizes, category), productId, "cart");
 
-            menuService.showAddToCartMenu(chatId, messageId, userId, name, sizeRendererUtil.render(sizes, category), productId);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

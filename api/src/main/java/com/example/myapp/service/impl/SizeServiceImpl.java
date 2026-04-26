@@ -53,6 +53,14 @@ public class SizeServiceImpl implements SizeService {
     }
 
     @Override
+    public List<SizeDto> getAllSizesUnique() {
+        System.out.println("f");
+        List<Size> sizes = sizeRepository.findAllUnique();
+        System.out.println("Got!");
+        return sizes.stream().map(sizeMapper::toDto).collect(Collectors.toList());
+    }
+
+    @Override
     public SizeDto createSize(SizeCreateDto sizeDto) {
         Size size = sizeMapper.toEntity(sizeDto);
         addItemToSize(size, sizeDto);

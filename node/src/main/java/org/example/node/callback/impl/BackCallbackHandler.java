@@ -21,6 +21,8 @@ public class BackCallbackHandler extends AbstractCallbackHandler {
     private BrandCallbackHandler brandCallback;
     @Autowired
     private CategoryCallbackHandler categoryCallbackHandler;
+    @Autowired
+    private SizeCallbackHandler sizeCallbackHandler;
 
     @Override
     protected String getPrefix(){
@@ -43,6 +45,8 @@ public class BackCallbackHandler extends AbstractCallbackHandler {
             showCategoriesList(chatId, messageId);
         } else if ("admin_actions".equals(destination)) {
             showAdminActionsMenu(chatId, messageId);
+        } else if ("size".equals(destination)) {
+            showSizesMenu(chatId, messageId);
         } else if ("refuse_cart".equals(destination)) {
             senderService.deleteMessage(chatId, messageId);
         } else if ("to_cart".equals(destination)) {
@@ -60,9 +64,21 @@ public class BackCallbackHandler extends AbstractCallbackHandler {
                 showItemsForCategories(chatId, messageId, sourceId, callbackQuery);
             } else if ("stock".equals(sourceType)) {
                 showStockList(chatId, messageId);
+            } else if ("size".equals(sourceType)) {
+                showItemsForSize(chatId, messageId, sourceId, callbackQuery);
             }
 
         }
+    }
+
+    private void showItemsForSize(Long chatId, Integer messageId, Long sourceId, CallbackQuery callbackQuery) {
+        sizeCallbackHandler.getItemsBySize(chatId, messageId, ""+sourceId);
+    }
+
+    private void showSizesMenu(Long chatId, Integer messageId) {
+        System.out.println("Showing sizes menu");
+        menuService.showSizes(chatId, messageId);
+        senderService.deleteMessage(chatId, messageId);
     }
 
     private void showCart(Long chatId, Integer messageId, Long userId) {
@@ -86,7 +102,7 @@ public class BackCallbackHandler extends AbstractCallbackHandler {
     }
 
     private void showStockList(Long chatId, Integer messageId) {
-        menuService.showItemsList(chatId, messageId);
+        menuService.showItemsList(chatId, messageId, 0, "stock", "0");
         senderService.deleteMessage(chatId, messageId);
     }
 
@@ -96,10 +112,10 @@ public class BackCallbackHandler extends AbstractCallbackHandler {
     }
 
     private void showItemsForBrands(Long chatId, Integer messageId, Long sourceId, CallbackQuery callbackQuery) {
-        brandCallback.showItemsForBrand(chatId, messageId, sourceId, callbackQuery);
+        brandCallback.showItemsForBrand(chatId, messageId, sourceId);
     }
 
     private void showItemsForCategories(Long chatId, Integer messageId, Long sourceId, CallbackQuery callbackQuery) {
-        categoryCallbackHandler.showItemsForCategories(chatId, messageId, sourceId, callbackQuery);
+        categoryCallbackHandler.showItemsForCategories(chatId, messageId, sourceId);
     }
 }

@@ -22,7 +22,14 @@ public class SizeController {
     private final SizeService sizeService;
 
     @GetMapping
-    public ResponseEntity<List<SizeDto>> getSizes(@RequestParam(required = false) String name) {
+    public ResponseEntity<List<SizeDto>> getSizes(@RequestParam(required = false) String name,
+                                                  @RequestParam(required = false) String unique) {
+
+        if (unique.equals("true")) {
+            System.out.println("getting unique size");
+            return ResponseEntity.ok().body(sizeService.getAllSizesUnique());
+        }
+
         if (name == null) {
             return ResponseEntity.ok().body(sizeService.getAllSizes());
         }

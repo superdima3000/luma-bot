@@ -20,6 +20,7 @@ import org.example.node.service.ProducerService;
 import org.example.node.service.SenderService;
 import org.example.node.util.CartRendererUtil;
 import org.example.node.util.ImageUtil;
+import org.example.node.util.SizeRendererUtil;
 import org.example.node.util.TextParserUtil;
 import org.example.imageeditor.service.ImageService;
 import org.springframework.stereotype.Component;
@@ -31,6 +32,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Component
 @RequiredArgsConstructor
@@ -50,8 +52,11 @@ public class MenuServiceImpl implements MenuService {
     private final ImageService imageService;
     private final ImageUtil imageUtil;
 
+    private final Integer PAGE_SIZE = 9;
+    private final SizeRendererUtil sizeRendererUtil;
+
     @Override
-    public void showBrandsList(Long chatId, Integer messageId){
+    public void showBrandsList(Long chatId, Integer messageId) {
         try {
             log.debug("showBrandsList");
             var brands = clientService.getList("http://localhost:8082/api/brands?quantity=true", BrandModel.class);
@@ -69,7 +74,7 @@ public class MenuServiceImpl implements MenuService {
     }
 
     @Override
-    public void showCategoriesList(Long chatId, Integer messageId){
+    public void showCategoriesList(Long chatId, Integer messageId) {
         try {
             var categories = clientService.getList("http://localhost:8082/api/categories?quantity=true", CategoryModel.class);
             var keyboard = inlineKeyboardBuilder.buildListKeyboard(
@@ -86,20 +91,11 @@ public class MenuServiceImpl implements MenuService {
     }
 
     @Override
-    public void showItemsList(Long chatId, Integer messageId){
-        log.debug("showItemsList");
+    public void showItemsList(Long chatId, Integer messageId, Integer page, String source, String sourceId) {
         try {
             var items = clientService.getList("http://localhost:8082/api/items?quantity=1", ItemModel.class);
-            var keyboard = inlineKeyboardBuilder.buildListKeyboard(
-                    items,
-                    ItemModel::getName,
-                    i -> "item:" + i.getId() + ":stock:0",
-                    2,
-                    null
-            );
-            var mainImages = imageService.getMainImages(items);
-            var buffer = imageService.editImages(mainImages);
-            imageUtil.bytesToMediaGroupMessages(chatId, mainImages, buffer, keyboard);
+            showItemsList(items, chatId, messageId, page, source, sourceId);
+
 
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
@@ -108,7 +104,39 @@ public class MenuServiceImpl implements MenuService {
     }
 
     @Override
-    public void showMainMenu(Long chatId, Integer messageId, boolean isAdmin){
+    public void showItemsList(List<ItemModel> items, Long chatId, Integer messageId, Integer page, String source, String sourceId) {
+        log.debug("showItemsList, page: {}", page);
+
+        var size = PAGE_SIZE;
+        AtomicInteger counter = new AtomicInteger(page * size + 1);
+        log.debug("showItemsList, counter: {}", counter.get());
+        try {
+            var keyboard = inlineKeyboardBuilder.buildPaginatedListKeyboard(
+                    items,
+                    i -> "" + counter.getAndIncrement(),
+                    i -> "item:" + i.getId() + ":" + source + ":" + sourceId,
+                    3,
+                    page,
+                    size,
+                    "page:",
+                    null,
+                    true,
+                    source,
+                    sourceId
+            );
+            var mainImages = imageService.getMainImages(items);
+            var pageImages = mainImages.subList(page * size, Math.min(page * size + size, mainImages.size()));
+            var buffer = imageService.editImages(pageImages, page * size);
+            imageUtil.bytesToMediaGroupMessages(chatId, mainImages, buffer, keyboard);
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    @Override
+    public void showMainMenu(Long chatId, Integer messageId, boolean isAdmin) {
         var keyboard = createMainMenuKeyboard(isAdmin);
         senderService.sendAnswerWithKeyboard(chatId, "Добро пожаловать в luma.bot", keyboard);
     }
@@ -377,13 +405,13 @@ public class MenuServiceImpl implements MenuService {
     }
 
     @Override
-    public void showAddToCartMenu(Long chatId, Integer messageId, Long userId, String productName, String sizes, Long productId) {
+    public void showAddToCartMenu(Long chatId, Integer messageId, Long userId, String productName, String sizes, Long productId, String source) {
         List<String> sizesList = Arrays.asList(sizes.split(", "));
 
         var keyboard = inlineKeyboardBuilder.buildListKeyboard(
                 sizesList,
                 s -> s,
-                s -> "cart:add_item:" + productName + ":" + s + ":" + productId,
+                s -> source + ":add_item:" + productName + ":" + s + ":" + productId,
                 5,
                 "refuse_cart",
                 false
@@ -412,7 +440,30 @@ public class MenuServiceImpl implements MenuService {
     public void showStatsMenu(Long chatId, Integer messageId) {
         var text = "Выберите статистику для просмотра: ";
 
-        
+
+    }
+
+    @Override
+    public void showSizes(Long chatId, Integer messageId) {
+        var text = "Выберите размер для просмотра наличия: ";
+
+        try {
+            var sizes = clientService.getList("http://localhost:8082/api/sizes?unique=true", SizeModel.class);
+            var rendered = Arrays.asList(sizeRendererUtil.renderSize(sizes).split(", "));
+            var keyboard = inlineKeyboardBuilder.buildListKeyboard(
+                    rendered,
+                    s -> s,
+                    s -> "size:" + s,
+                    5,
+                    null
+            );
+
+            senderService.sendAnswerWithKeyboard(chatId, text, keyboard);
+
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
     private InlineKeyboardMarkup createCartKeyboard(String message) {
@@ -584,6 +635,10 @@ public class MenuServiceImpl implements MenuService {
         keyboard.add(new ArrayList<>(row));
         row.clear();
 
+        row.add(createButton("❌ Удалить", "admin_menu:delete_item:" + itemId));
+        keyboard.add(new ArrayList<>(row));
+        row.clear();
+
         row.add(createButton("✅ Сохранить", "admin_menu:edit_save:" + itemId));
         keyboard.add(new ArrayList<>(row));
 
@@ -722,6 +777,11 @@ public class MenuServiceImpl implements MenuService {
         row.clear();
 
         row.add(createButton("\uD83D\uDC55 Поиск по категории", "main_menu:categories"));
+        row.add(createButton("\uD83D\uDCCF Поиск по размеру", "main_menu:sizes"));
+
+        keyboard.add(new ArrayList<>(row));
+        row.clear();
+
         row.add(createButton("\uD83D\uDCB8 Акции", "main_menu:actions"));
 
         keyboard.add(new ArrayList<>(row));

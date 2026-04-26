@@ -10,5 +10,5 @@ public interface ImageService {
 
     List<ImageDto> getMainImages(List<ItemModel> items);
 
-    List<InputStream> editImages(List<ImageDto> images);
+    List<InputStream> editImages(List<ImageDto> images, Integer current);
 }

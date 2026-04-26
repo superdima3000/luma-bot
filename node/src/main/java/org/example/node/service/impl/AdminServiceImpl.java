@@ -697,6 +697,28 @@ public class AdminServiceImpl implements AdminService {
     }
 
     @Override
+    public void deleteItem(Long chatId, Integer messageId, Long userId, long itemId) {
+        var persistedAppUser = appUserRepository.findByUserId(userId);
+        var sessionId = persistedAppUser.getSessionId();
+
+        var draft = itemDraftService.getItemDraft(sessionId);
+        var originalId = draft.getItemId();
+
+        var item = clientService.putObject("http://localhost:8082/api/items/" + originalId, draft, ItemModel.class);
+
+        System.out.println(item);
+        clientService.sendDeleteRequest("http://localhost:8082/api/sizes/item/" + originalId);
+        clientService.sendDeleteRequest("http://localhost:8082/api/items/" + originalId);
+
+        itemDraftService.deleteItemDraft(sessionId);
+        persistedAppUser.setState(ACTIVE);
+        appUserRepository.save(persistedAppUser);
+        senderService.sendAnswer(chatId, "Вещь удалена!");
+
+        menuService.showAdminMenu(chatId, messageId);
+    }
+
+    @Override
     public void finalizeAddAction(Long chatId, Long userId, Integer messageId) {
         var persistedAppUser = appUserRepository.findByUserId(userId);
         var sessionId = persistedAppUser.getSessionId();

@@ -8,5 +8,6 @@ import lombok.Data;
 public class ImageDto {
     private String fileName;
     private String itemName;
+    private Double itemPrice;
     private Long itemId;
 }
